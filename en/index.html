@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://camzhou831-star.github.io/en/">
 <meta property="og:image" content="https://camzhou831-star.github.io/img/tf-screen.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ecefe9">
+<meta name="theme-color" content="#060a08">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318241f'/%3E%3Ctext x='30' y='45' font-family='Arial,sans-serif' font-size='40' font-weight='900' fill='%23f6f7f3' text-anchor='middle'%3EC%3C/text%3E%3Ccircle cx='49' cy='43' r='5' fill='%23b4321f'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="zh-CN" href="https://camzhou831-star.github.io/">
 <link rel="alternate" hreflang="en" href="https://camzhou831-star.github.io/en/">
@@ -17,360 +17,461 @@
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Cam Zhou Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap">
 <style>
-/* 版式：台账纸。灰绿账页底、墨绿黑字、账本细格线；红墨水只标"当前 / 注意"，绿只标"在运行"。
-   数字用 Archivo 窄体 + 等宽数字。首屏的作品台账是全页唯一的重点，其余版块保持安静。
-   字号阶梯 13/15/17/21/28/36/48，间距全用 4 的倍数。 */
 :root{
-  color-scheme:light;
-  --paper:#ecefe9; --sheet:#f6f7f3; --ink:#18241f; --soft:#34423c; --pencil:#58665f; --rule:#c6cfc8; --rule2:#dce2dc;
-  --red:#b4321f; --live:#1e7a4c; --on-ink:#f6f7f3;
+  color-scheme:dark;
+  --bg:#060a08; --ink:#eef1ec; --soft:#c4ccc6; --dim:#8b968f; --line:#ffffff17; --line2:#ffffff0d;
+  --glow:#3ddc97; --glow2:#1f8f62; --warm:#f3c98b;
   --sans:"Archivo","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
-  --code:ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  color-scheme:dark;
-  --paper:#121a17; --sheet:#18221e; --ink:#e3e8e2; --soft:#c3ccc5; --pencil:#9aa8a0; --rule:#2e3a35; --rule2:#222c28;
-  --red:#e0705c; --live:#5cc08c; --on-ink:#121a17;
-}}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#121a17; --sheet:#18221e; --ink:#e3e8e2; --soft:#c3ccc5; --pencil:#9aa8a0; --rule:#2e3a35; --rule2:#222c28;
-  --red:#e0705c; --live:#5cc08c; --on-ink:#121a17;
-}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* 全站背景：顶部青绿光晕 + 底部地平线光带，固定在视口后面 */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 18% -8%, #1b4a3a 0%, #0e221b 45%, transparent 75%),
+    radial-gradient(50% 40% at 100% 30%, #12261f 0%, transparent 70%),
+    linear-gradient(180deg,#07100c 0%, #060a08 60%, #050807 100%)}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px}
-h1,h2,h3,h4,p{margin:0} h1,h2,h3{text-wrap:balance;font-weight:600}
-section[id],header[id],article[id]{scroll-margin-top:80px}
-.num{font-stretch:75%;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-weight:700;text-wrap:balance;letter-spacing:-.02em}
+.num{font-family:"Archivo",sans-serif;font-variant-numeric:tabular-nums lining-nums;font-stretch:88%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px))}
+img{display:block;max-width:100%}
 
-/* 顶栏：实底 + 底线，滚动时内容不会从下面透出来 */
-nav.top{position:sticky;z-index:9;top:0;background:var(--paper);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
-.bar{display:flex;align-items:center;gap:24px;height:64px}
-.brand{font-weight:650;font-size:17px;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
-.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
-.links a,.tool{color:var(--pencil);text-decoration:none;white-space:nowrap}
-.links a:hover,.tool:hover{color:var(--ink)}
-.tool{all:unset;cursor:pointer;color:var(--pencil);font-size:15px;white-space:nowrap}
-.links+.tool{margin-left:8px}
-.tool[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:6px}
-.btn{display:inline-flex;align-items:center;font-weight:500;font-size:15px;line-height:1.4;text-decoration:none;border-radius:6px;padding:9px 16px;border:1px solid var(--rule);background:transparent;color:var(--ink);white-space:nowrap;cursor:pointer;font-family:inherit}
-.btn:hover{border-color:var(--ink)}
-.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
-.btn.pri:hover{background:var(--red);border-color:var(--red)}
-.btn.sm{padding:6px 12px;font-size:14px}
 
-/* 首屏：作品台账 */
-header.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px 56px;padding-block:72px 64px;align-items:start}
-h1{font-size:clamp(26px,3vw,42px);line-height:1.35;letter-spacing:-.01em}
+/* 顶栏 */
+nav.top{position:sticky;top:0;z-index:20;background:#060a08d9;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line2)}
+.bar{display:flex;align-items:center;gap:28px;height:68px}
+.brand{font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.links{display:flex;gap:28px;margin-left:auto;font-size:15px;align-items:center}
+.links a{color:var(--dim);text-decoration:none}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 15px/1.4 var(--sans);text-decoration:none;border-radius:999px;padding:11px 20px;border:1px solid #ffffff2b;color:var(--ink);background:#ffffff08;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s}
+.btn:hover{border-color:#ffffff66;background:#ffffff12}
+.btn.pri{background:var(--ink);color:#07100c;border-color:var(--ink)}
+.btn.pri:hover{background:#fff}
+.btn.sm{padding:8px 14px;font-size:14px}
+
+/* 首屏 */
+.hero{position:relative;padding-block:96px 140px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+h1{font-size:clamp(34px,4.6vw,62px);line-height:1.14;font-weight:800}
 h1 span{display:block}
-.lede{margin-top:24px;color:var(--soft);max-width:30em}
-.avail{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:15px;color:var(--pencil)}
-.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--live)}
-.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
-.pv{margin:0}
-.frame{position:relative;aspect-ratio:16/10;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
-.frame>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
-.frame[data-fit="contain"]>img{object-fit:contain;object-position:center}
-.frame .phone{position:absolute;right:4%;top:12%;width:21%;height:auto;aspect-ratio:auto;object-fit:initial;border-radius:12px;border:4px solid var(--paper)}
-.pv figcaption{margin-top:12px;font-size:15px;color:var(--pencil);min-height:1.75em}
-.ledger{grid-column:1/-1;width:100%;border-collapse:collapse;font-size:15px}
-.ledger th{text-align:left;font-weight:500;color:var(--pencil);padding:0 16px 8px 0;border-bottom:1px solid var(--ink)}
-.ledger th:first-child,.ledger td:first-child{padding-left:16px}
-.ledger tbody tr{position:relative;border-bottom:1px solid var(--rule)}
-.ledger td{padding:16px 16px 16px 0;vertical-align:baseline;color:var(--soft)}
-.ledger td:first-child{box-shadow:inset 3px 0 0 transparent}
-.ledger tr.on{background:var(--sheet)}
-.ledger tr.on td:first-child{box-shadow:inset 3px 0 0 var(--red)}
-.ledger .nm a{font-size:21px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
-.ledger .nm a::after{content:"";position:absolute;inset:0}
-.ledger .nm a:focus-visible{outline:none}
-.ledger tr:has(a:focus-visible){outline:2px solid var(--red);outline-offset:-2px}
-.ledger .st{white-space:nowrap}
-.ledger .st .dot{display:inline-block;margin-right:8px;vertical-align:1px}
+h1 .lit{background:linear-gradient(100deg,#fff 10%,#bfeedd 55%,var(--glow) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:26px;color:var(--soft);max-width:29em;font-size:19px;line-height:1.75}
+.avail{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:15px;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 4px #3ddc9726,0 0 16px var(--glow)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 
-/* 分区 */
-section.sec{border-top:1px solid var(--rule)}
-section.sec>.wrap{padding-block:96px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
-.sechead h2{font-size:clamp(28px,3vw,36px);line-height:1.3;letter-spacing:-.01em}
-.sechead p{margin-top:12px;color:var(--pencil);max-width:36em}
+.stage{position:relative;height:540px;perspective:1600px}
+.stage .desk{position:absolute;right:0;top:50%;width:100%;margin-top:-31%;border-radius:14px;overflow:hidden;transform:rotateY(-16deg) rotateX(4deg);transform-origin:right center;box-shadow:0 60px 120px -40px #000,0 0 0 1px #ffffff1f,0 0 80px -20px #3ddc9740}
+.stage .desk img{width:100%}
+.stage .chip{position:absolute;right:6%;bottom:0;font-size:13px;color:var(--soft);background:#0b1411cc;border:1px solid var(--line);padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px)}
 
-/* 简介 */
-.about{display:block}
-.about>p{color:var(--soft);max-width:34em}
+/* 地平线光带 */
+.horizon{position:absolute;left:0;right:0;bottom:0;height:160px;pointer-events:none}
+.horizon::before{content:"";position:absolute;left:-10%;right:-10%;bottom:40px;height:2px;background:linear-gradient(90deg,transparent,#3ddc9799 25%,#b6ffe0 50%,#3ddc9799 75%,transparent)}
+.horizon::after{content:"";position:absolute;left:5%;right:5%;bottom:-40px;height:160px;background:radial-gradient(50% 50% at 50% 60%,#3ddc9733,transparent 70%);filter:blur(10px)}
+
+/* 版块标题 */
+.sec{padding-block:120px 40px}
+.eyebrowless h2{font-size:clamp(30px,3.8vw,50px);line-height:1.18}
+.sec .intro{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.sec .intro p{color:var(--dim);max-width:30em}
+
+/* 截图隧道：在圆柱内部看一圈截图 */
+.tunnel{position:relative;height:460px;margin-top:48px;perspective:640px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tunnel{--R:760px;--w:262px}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(var(--R)) rotateY(0deg);animation:spin 90s linear infinite}
+.tunnel:hover .ring,.tunnel:focus-within .ring{animation-play-state:paused}
+.ring figure{position:absolute;margin:0;width:var(--w);aspect-ratio:16/10;left:calc(var(--w)/-2);top:calc(var(--w)*-.3125);border-radius:10px;overflow:hidden;backface-visibility:hidden;box-shadow:0 0 0 1px #ffffff1f;transform:rotateY(calc(var(--i)*20deg)) translateZ(calc(var(--R)*-1))}
+.ring img{width:100%;height:100%;object-fit:cover}
+@keyframes spin{to{transform:translateZ(var(--R)) rotateY(-360deg)}}
+.tunnel-cap{margin-top:16px;color:var(--dim);font-size:14px;text-align:center}
 
 /* 作品 */
-.case{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top:64px;border-top:1px solid var(--rule)}
-.sechead+.case{border-top:0;padding-top:0}
-.chead{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:16px 56px;align-items:end}
-.kind{font-size:15px;color:var(--pencil);margin-bottom:8px}
-.chead h3{font-size:clamp(28px,3vw,36px);line-height:1.25;letter-spacing:-.01em}
-.chead p{color:var(--soft)}
-[data-gallery]{min-width:0}
-.tabs{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule)}
-.tabs button{all:unset;cursor:pointer;flex:none;font-size:15px;padding:8px 0;color:var(--pencil);border-bottom:2px solid transparent;margin-bottom:-1px}
+.case{padding-block:100px;border-top:1px solid var(--line2)}
+.case .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px 64px;align-items:center}
+.case.flip .grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.case.flip .txt{order:2}
+.kind{color:var(--glow);font-size:14px;font-weight:500}
+.case h3{font-size:clamp(28px,3vw,42px);margin-top:12px;line-height:1.2}
+.case .lead{margin-top:18px;color:var(--soft)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.facts li{font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#ffffff05}
+.facts li.live{color:#bff3da;border-color:#3ddc9755}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.screen{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 50px 100px -50px #000,0 0 0 1px #ffffff1f}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff22}
+.screen img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.halo{position:relative}
+.halo::before{content:"";position:absolute;inset:8% 6% -6%;z-index:-1;background:radial-gradient(closest-side,#3ddc9733,transparent);filter:blur(30px)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tabs button{font:500 14px/1.3 var(--sans);color:var(--dim);background:transparent;border:1px solid transparent;border-radius:999px;padding:7px 13px;cursor:pointer}
 .tabs button:hover{color:var(--ink)}
-.tabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--red)}
-.shot{margin-top:16px;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--sheet)}
-.shot img{display:block;width:100%;height:auto}
-.shotcap{font-size:15px;color:var(--pencil);margin-top:12px}
-.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
-.mods div{border-top:1px solid var(--rule);padding-top:12px}
-.mods b{display:block;font-size:19px;font-weight:600;line-height:1.4}
-.mods span{display:block;font-size:15px;color:var(--pencil);margin-top:8px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
-.cols>div{border-top:1px solid var(--rule);padding-top:12px}
-.cols h4,.split .txt h4{font-size:15px;font-weight:600;margin-bottom:8px}
-.cols p{color:var(--soft);font-size:16px}
-.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 24px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--soft)}
-.facts li{padding:8px 0;border-top:1px solid var(--rule2);line-height:1.6}
-.facts li.live{color:var(--ink)}
-.facts li.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:8px;vertical-align:1px}
-.stack{font-size:15px;color:var(--pencil)}
-.stack span{color:var(--ink);font-weight:500;margin-right:8px}
-.note{font-size:14px;color:var(--pencil)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.acts .note{flex-basis:100%;margin-top:4px}
-.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.frames figure{margin:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--sheet)}
-.frames img,.frames video{display:block;width:100%;height:auto}
-.pipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 24px;counter-reset:p;font-size:15px;color:var(--soft)}
-.pipe li{counter-increment:p;padding:8px 0;border-top:1px solid var(--rule2)}
-.pipe li::before{content:counter(p);font-stretch:75%;font-variant-numeric:tabular-nums;color:var(--pencil);display:inline-block;min-width:20px}
+.tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--line);background:#ffffff0d}
+.shotcap{margin-top:12px;color:var(--dim);font-size:14px;min-height:1.75em}
 
-/* 更多作品：行列表 */
-.rows{display:grid;grid-template-columns:minmax(0,1fr)}
-.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:8px 40px;align-items:start;padding:24px 0;border-bottom:1px solid var(--rule)}
-.row:first-child{padding-top:0}
-.row .kind{grid-column:1;margin:0}
-.row h3{grid-column:1;font-size:21px;line-height:1.4}
-.row p{grid-column:2;grid-row:1/span 2;font-size:16px;color:var(--soft)}
-.row .side{grid-column:3;grid-row:1/span 2;font-size:15px;color:var(--pencil)}
+/* 放映厅：竖版画面环绕主视频 */
+.orbit{position:relative;height:640px;perspective:1400px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.orbit .ring2{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-6deg) rotateY(0);animation:spin2 50s linear infinite}
+.orbit .ring2 figure{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;margin:0;width:140px;aspect-ratio:3/4;left:-70px;top:-93px;border-radius:12px;overflow:hidden;opacity:.9;box-shadow:0 0 0 1px #ffffff22;transform:rotateY(calc(var(--i)*30deg)) translateZ(350px)}
+.orbit .ring2 img{width:100%;height:100%;object-fit:cover}
+@keyframes spin2{to{transform:rotateX(-6deg) rotateY(360deg)}}
+.orbit .reel{position:absolute;z-index:2;left:50%;top:50%;width:250px;aspect-ratio:9/16;transform:translate(-50%,-50%);border-radius:24px;overflow:hidden;background:#000;box-shadow:0 60px 120px -30px #000,0 0 0 1px #ffffff33,0 0 120px -10px #3ddc9755}
+.orbit .reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;font:500 13px/1 var(--sans);color:#fff;background:#000a;border:1px solid #ffffff40;border-radius:999px;padding:8px 12px;cursor:pointer;backdrop-filter:blur(6px)}
+.gets{display:grid;gap:14px;margin:26px 0 0}
+.gets>div{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:14px 16px;border-radius:12px;background:#ffffff06;border:1px solid var(--line2)}
+.gets>div::before{content:"";grid-row:1/3;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px var(--glow)}
+.gets dt{font-weight:600;font-size:17px}
+.gets dd{margin:0;color:var(--dim);font-size:15px}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 0;padding:0;list-style:none;counter-reset:s}
+.pipe li{counter-increment:s;font-size:14px;color:var(--soft);padding:5px 12px 5px 8px;border-radius:999px;background:#ffffff08;border:1px solid var(--line2)}
+.pipe li::before{content:counter(s);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:#3ddc9722;color:var(--glow);font-size:12px;font-variant-numeric:tabular-nums}
 
-/* 能做什么：行列表，不编号 */
-.svc>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);gap:4px 40px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule)}
-.svc>div:first-child{padding-top:0}
-.svc h3{font-size:19px;line-height:1.4}
-.svc p{font-size:16px;color:var(--soft)}
-.svc a{font-size:15px;color:var(--pencil);text-decoration-color:var(--rule);text-underline-offset:4px;justify-self:end;text-align:right}
-.svc a:hover{color:var(--red);text-decoration-color:var(--red)}
 
-/* 怎么合作：真正的顺序，保留编号 */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;border-top:1px solid var(--ink);padding-top:12px;display:grid;gap:8px;align-content:start}
-.steps li::before{content:counter(s);font-size:36px;font-weight:500;line-height:1;font-stretch:75%;font-variant-numeric:tabular-nums}
-.steps b{font-size:19px;font-weight:600} .steps span{font-size:15px;color:var(--pencil)}
+/* 首屏顶部的身份标签 */
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);padding:6px 14px 6px 10px;border-radius:999px;background:#ffffff08;border:1px solid var(--line);margin-bottom:28px}
+/* 经验条：首屏下方，用事实说话 */
+.proof{position:relative;z-index:1;margin-top:-56px}
+.proof ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;background:#0a110ecc;backdrop-filter:blur(10px);overflow:hidden}
+.proof li{padding:22px 24px;border-left:1px solid var(--line2)}
+.proof li:first-child{border-left:0}
+.proof b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.proof span{display:block;margin-top:4px;color:var(--dim);font-size:14px;line-height:1.6}
+.proof .live b{color:#bff3da}
+/* 关于我 */
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 64px;align-items:start}
+.about-lead{font-size:clamp(19px,1.8vw,24px);line-height:1.75;color:var(--soft)}
+.about-sign{margin-top:20px;color:var(--glow);font-weight:600}
+/* 能帮你解决什么：问题卡 */
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+.pc{--mx:50%;--my:50%;position:relative;display:grid;grid-template-rows:auto 1fr;border-radius:20px;overflow:hidden;background:#0a110e;border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pc::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),#3ddc971f,transparent 60%);opacity:0;transition:opacity .3s}
+.pc:hover,.pc:focus-visible{border-color:#3ddc9759;transform:translateY(-4px)}
+.pc:hover::after,.pc:focus-visible::after{opacity:1}
+.pc .shot{height:230px;overflow:hidden;perspective:900px;background:linear-gradient(180deg,#0f1a15,#0a110e)}
+.pc .shot img{width:118%;max-width:none;margin:34px 0 0 9%;border-radius:10px;box-shadow:0 30px 60px -20px #000,0 0 0 1px #ffffff1f;transform:rotateX(14deg) rotateZ(-4deg) scale(1.02);transform-origin:top left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .shot img{transform:rotateX(6deg) rotateZ(-2deg) scale(1.06)}
+.pc .shot.v img{width:46%;margin:26px auto 0;transform:rotateX(10deg) rotateZ(-3deg)}
+.pc .body{padding:26px 28px 28px;display:grid;align-content:start;gap:10px}
+.pc .q{color:var(--dim);font-size:15px}
+.pc h3{font-size:24px;line-height:1.35;letter-spacing:-.015em}
+.pc p.a{color:var(--soft);font-size:16px}
+.pc .go{margin-top:6px;font-size:14px;color:var(--glow)}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px;color:var(--dim);font-size:15px}
+.also span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--soft);font-size:14px}
+/* 怎么合作 */
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding:28px 24px 26px;border-radius:18px;border:1px solid var(--line);background:#0a110e}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-bottom:18px;font:600 15px/1 "Archivo",sans-serif;color:#07100c;background:var(--glow);box-shadow:0 0 24px -4px var(--glow)}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:44px;left:calc(24px + 34px + 12px);right:-20px;height:1px;background:linear-gradient(90deg,#3ddc9766,transparent)}
+.steps b{display:block;font-size:19px}
+.steps span{display:block;margin-top:8px;color:var(--dim);font-size:15px}
+
+/* 能做什么 */
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:48px;background:var(--line2);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+.caps>div{background:#070c0a;padding:28px 28px 30px;transition:background .3s}
+.caps>div:hover{background:radial-gradient(120% 90% at 0 0,#123a2c,#070c0a 70%)}
+.caps h4{font-size:19px;font-weight:600}
+.caps p{color:var(--dim);margin-top:8px;font-size:15px}
+.caps a{display:inline-block;margin-top:14px;font-size:14px;color:var(--glow);text-decoration:none}
 
 /* 结尾 */
-section.end{margin-top:64px;border-top:1px solid var(--rule)}
-section.end .wrap{padding-block:96px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end}
-.end h2{font-size:clamp(28px,3.6vw,48px);line-height:1.3;letter-spacing:-.01em;max-width:14em}
-.end p.sub{color:var(--pencil);margin-top:16px}
-.mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:32px}
-.addr{font-size:17px;user-select:all;overflow-wrap:anywhere;border-bottom:1px solid var(--rule);padding:4px 0;margin-right:16px}
-.qr{margin:0;display:grid;gap:8px;justify-items:center}
-.qr img{width:148px;height:148px;border-radius:6px;background:#fff;padding:6px;box-sizing:content-box;border:1px solid var(--rule)}
-.qr figcaption{font-size:14px;color:var(--pencil)}
-footer .wrap{padding-block:24px;font-size:14px;color:var(--pencil);border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+.end{position:relative;padding-block:140px 180px;text-align:center;overflow:hidden}
+.end h2{font-size:clamp(30px,4vw,52px);line-height:1.25}
+.end p{color:var(--dim);margin-top:16px}
+.end .cta{justify-content:center}
+footer{border-top:1px solid var(--line2);padding-block:28px;color:var(--dim);font-size:14px}
 
 @media (max-width:960px){
-  .links{display:none} #theme{margin-left:auto}
-  header.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:40px 48px;gap:32px}
-  .ledger thead{display:none}
-  .ledger tbody tr{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 16px;padding:16px 12px 16px 16px}
-  .ledger td,.ledger td:first-child{padding:0}
-  .ledger tbody tr{box-shadow:inset 3px 0 0 transparent}
-  .ledger tr.on{box-shadow:inset 3px 0 0 var(--red)} .ledger tr.on td:first-child{box-shadow:none}
-  .ledger .ds{grid-column:1/-1;grid-row:2}
-  .ledger .st{grid-column:1/-1;grid-row:3;white-space:normal}
-      section.sec>.wrap{padding-block:64px 24px;gap:32px}
-  .about,.cols,.chead{grid-template-columns:minmax(0,1fr);gap:24px}
-  .steps,.frames,.mods{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .row{grid-template-columns:minmax(0,1fr)} .row>*{grid-column:1!important;grid-row:auto!important}
-  .svc>div{grid-template-columns:minmax(0,1fr)} .svc a{justify-self:start;text-align:left}
-  section.end{margin-top:40px} section.end .wrap{grid-template-columns:minmax(0,1fr);padding-block:64px;align-items:start}
-  .qr{justify-self:start}
+  .links{display:none}
+  .proof{margin-top:-40px}
+  .proof ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof li:nth-child(3){border-left:0}
+  .proof li:nth-child(n+3){border-top:1px solid var(--line2)}
+  .proof li{padding:16px 16px}
+  .proof b{font-size:17px}
+  .help{grid-template-columns:minmax(0,1fr)}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .pc .shot{height:190px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps li:not(:last-child)::after{display:none}
+  .bar>.btn{margin-left:auto}
+  .hero{padding-block:48px 110px}
+  .hero .wrap,.case .grid,.case.flip .grid{grid-template-columns:minmax(0,1fr)}
+  .case.flip .txt{order:0}
+  .stage{height:auto;aspect-ratio:16/11;max-width:560px;width:100%}
+  .stage .desk{top:50%;width:96%}
+  .tunnel{--R:620px;--w:220px;height:360px;perspective:600px}
+  .orbit{height:560px;perspective:1000px}
+  .orbit .ring2 figure{width:96px;left:-48px;top:-64px;transform:rotateY(calc(var(--i)*30deg)) translateZ(260px)}
+  .stage .chip{display:none}
+  .orbit .reel{width:230px}
+  .caps{grid-template-columns:minmax(0,1fr)}
+  .sec{padding-block:88px 24px}
+  .case{padding-block:72px}
 }
-@media (max-width:520px){
-  .bar{gap:16px} .bar .btn.sm{padding:6px 10px}
-    .steps,.mods{grid-template-columns:minmax(0,1fr)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ring,.ring2{animation:none!important}
+  .pc,.pc .shot img,.stage .desk{transition:none!important}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.dl-dlg{max-width:min(620px,calc(100vw - 32px));width:100%;padding:0;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink);box-shadow:0 24px 64px #0004}
-.dl-dlg::backdrop{background:#0007}
+/* 正式站补充：语言切换、注释、更多作品、联系方式、下载弹窗 */
+.lang{color:var(--dim);text-decoration:none;font-size:15px;white-space:nowrap}
+.brand{white-space:nowrap}
+.lang:hover{color:var(--ink)}
+.note{margin-top:16px;color:var(--dim);font-size:13px;line-height:1.7}
+.acts .note{margin:0;flex-basis:100%}
+.rows{margin-top:40px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:8px 40px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.row .kind{grid-column:1;grid-row:1}
+.row h3{grid-column:1;grid-row:2;font-size:22px;line-height:1.35}
+.row>p:not(.kind){grid-column:2;grid-row:1/3;color:var(--soft);font-size:16px}
+.row .side{grid-column:3;grid-row:1/3;color:var(--dim);font-size:14px;line-height:1.7}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 64px;align-items:center;text-align:left;padding:48px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(140deg,#0f2219cc,#070c0acc);backdrop-filter:blur(10px)}
+.contact h2{font-size:clamp(28px,3.4vw,44px)}
+.contact .sub{margin-top:14px;color:var(--dim)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}
+.mail .addr{font:500 17px/1.4 "Archivo",sans-serif;color:var(--ink);padding:10px 16px;border-radius:999px;border:1px dashed #ffffff33;user-select:all}
+.qr{margin:0;display:grid;gap:10px;justify-items:center}
+.qr img{width:148px;height:148px;border-radius:12px;background:#fff;padding:8px;box-sizing:content-box}
+.qr figcaption{font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.btn.rec-os{border-color:#3ddc9799}
+.dl-dlg{max-width:min(620px,calc(100vw - 32px));width:100%;padding:0;border:1px solid var(--line);border-radius:16px;background:#0c1411;color:var(--ink);box-shadow:0 24px 64px #000a}
+.dl-dlg::backdrop{background:#000b}
 .dl-dlg .dl-in{padding:24px 24px 20px;max-height:min(80vh,760px);overflow:auto}
 .dl-dlg h3{margin:0 0 4px;font-size:21px}
-.dl-dlg .dl-sub{color:var(--pencil);font-size:15px;margin:0 0 16px}
+.dl-dlg .dl-sub{color:var(--dim);font-size:15px;margin:0 0 16px}
 .dl-dlg h4{margin:20px 0 8px;font-size:15px;font-weight:600}
 .dl-dlg ul,.dl-dlg ol{margin:0;padding-left:20px;font-size:15px;line-height:1.7;color:var(--soft)}
 .dl-dlg li+li{margin-top:4px}
 .dl-dlg .env{display:flex;flex-wrap:wrap;gap:8px}
-.dl-dlg .env span{font-size:14px;border:1px solid var(--rule);border-radius:4px;padding:2px 8px;color:var(--soft)}
-.dl-dlg .warn{margin:12px 0 0;padding:8px 12px;border-left:3px solid var(--red);background:var(--paper);color:var(--ink);font-size:15px}
-.dl-dlg .rec{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;padding:0 6px;border-radius:4px;background:var(--ink);color:var(--on-ink);vertical-align:1px}
-.dl-dlg a{color:var(--red)}
-.dl-dlg code{font-family:var(--code);font-size:13px;background:var(--paper);padding:1px 6px;border-radius:4px}
-.dl-dlg .dl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--pencil)}
-.btn.sm.rec-os{border-color:var(--ink)}
-/* 英文版：全部用 Archivo，西文行高收一点 */
-body{line-height:1.6}
-h1{max-width:18em}
-.ledger .nm a{white-space:normal}
+.dl-dlg .env span{font-size:14px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--soft)}
+.dl-dlg .warn{margin:12px 0 0;padding:8px 12px;border-left:3px solid #e0705c;background:#ffffff08;font-size:15px}
+.dl-dlg .rec{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;padding:0 6px;border-radius:4px;background:var(--glow);color:#07100c;vertical-align:1px}
+.dl-dlg a{color:var(--glow)}
+.dl-dlg code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#ffffff10;padding:1px 6px;border-radius:4px}
+.dl-dlg .dl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+html[lang="en"] h1{font-size:clamp(30px,3.7vw,50px);line-height:1.12}
+html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
+@media (max-width:960px){
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row .kind,.row h3,.row>p:not(.kind),.row .side{grid-column:1;grid-row:auto}
+  .contact{grid-template-columns:minmax(0,1fr);padding:28px 22px}
+  .qr{justify-self:start}
+}
 </style>
-
 <nav class="top"><div class="wrap bar">
   <a class="brand" href="#top">Cam Zhou</a>
-  <div class="links">
-    <a href="#profile">Profile</a><a href="#works">Work</a><a href="#more">More</a><a href="#work">Services</a><a href="#process">Process</a>
-  </div>
-  <button class="tool" type="button" id="theme" aria-pressed="false">Dark</button>
-  <a class="tool" href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
-  <a class="btn pri sm" href="#contact">Contact</a>
+  <div class="links"><a href="#about">About</a><a href="#help">How I help</a><a href="#cases">Work</a><a href="#video">Video</a><a href="#process">How we work</a></div><a class="lang" href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
+  <a class="btn sm pri" href="#contact">Get in touch</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>I turn ideas and business processes into systems that actually ship.</h1>
-    <p class="lede">Cam Zhou, independent developer building admin systems, WeChat Mini Programs, AI tools and explainer videos. Master of IT student at The University of Western Australia (QS #77). Based in Perth (UTC+8), working remotely.</p>
-    <p class="avail"><span class="dot" aria-hidden="true"></span>Open to new projects, remote</p>
-    <div class="cta"><a class="btn pri" href="#works">See work</a><a class="btn" href="#work">What I do</a></div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="badge"><span class="dot" aria-hidden="true"></span>Cam Zhou, independent developer, open to new projects, remote</p>
+      <h1><span>I turn ideas and business processes</span><span class="lit">into systems that actually ship.</span></h1>
+      <p class="lede">Approvals, inventory, finance and business data, built into admin systems, mini programs and dashboards. I also build AI tools and make explainer videos. From working out the requirements to maintenance after launch, one person sees it through.</p>
+      <div class="cta"><a class="btn pri" href="#contact">Talk about your project</a><a class="btn" href="#cases">See the work first</a></div>
+    </div>
+    <div class="stage" aria-label="Farm management system data screen">
+      <div class="desk"><img src="../img/tf-screen-en.jpg" alt="Farm management system: data screen" fetchpriority="high"></div>
+    </div>
   </div>
-  <figure class="pv">
-    <div class="frame" id="pv"><img id="pv-main" src="../img/tf-home-en.jpg" alt="Farm Management System: back-office home" fetchpriority="high"><img class="phone" id="pv-phone" src="../img/tf-home-mobile.jpg" alt="" hidden></div>
-    <figcaption id="pv-cap">Farm Management System: back-office home</figcaption>
-  </figure>
-  <table class="ledger">
-    <caption class="vh">Main projects. Hover a row to see that project above; select a row to jump to its case study.</caption>
-    <thead><tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Status</th></tr></thead>
-    <tbody>
-      <tr class="on" data-src="../img/tf-home-en.jpg" data-cap="Farm Management System: back-office home"><td class="nm"><a href="#turtle">Farm Management System</a></td><td class="ds">Web back office and WeChat Mini Program: approvals, inventory, finance, dashboards</td><td class="st"><span class="dot" aria-hidden="true"></span>Live, used daily by a real farm</td></tr>
-      <tr data-src="../img/vd-1.jpg" data-fit="contain" data-cap="Video Production Pipeline: opening frame of an episode"><td class="nm"><a href="#video">Video Production Pipeline</a></td><td class="ds">4K explainer videos, from topic and voiceover to visuals and data review</td><td class="st"><span class="dot" aria-hidden="true"></span>Used on 3 channels</td></tr>
-      <tr data-src="../img/lt-summary-en.jpg" data-cap="Lecture Workbench: a timestamped summary"><td class="nm"><a href="#toolkit">Lecture Workbench</a></td><td class="ds">Paste a link, get a summary that jumps back to the exact second</td><td class="st">Open source, Mac and Windows</td></tr>
-      <tr data-src="../img/jz-dashboard-en.jpg" data-cap="Jizhang Bookkeeping: dashboard"><td class="nm"><a href="#jizhang">Jizhang Bookkeeping</a></td><td class="ds">Offline bookkeeping software for small businesses</td><td class="st">Open source, Windows installer</td></tr>
-    </tbody>
-  </table>
-</div></header>
+  <div class="horizon" aria-hidden="true"></div>
+</header>
 
-<section class="sec" id="profile"><div class="wrap">
-  <div class="sechead"><h2>Profile</h2></div>
-  <div class="about">
-    <p>I develop and run a live management system for a farm business, covering approvals, inventory and finance in one place. I have also built desktop software, command-line tools and explainer videos. Master of IT student at UWA (QS #77). Native Chinese speaker, working in English, available remotely.</p>
+<section class="wrap proof" aria-label="Track record">
+  <ul>
+    <li class="live"><b>Live and used daily</b><span>A farm runs its approvals, inventory and finance on the management system I built</span></li>
+    <li><b>51-page mini program</b><span>Plus 7 business dashboards and 87 backend APIs</span></li>
+    <li><b>About 20 explainer videos</b><span>Used by 3 accounts, 4K in landscape and portrait</span></li>
+    <li><b>2 open-source apps</b><span>Lecture Workbench and Jizhang, with the code on GitHub</span></li>
+  </ul>
+</section>
+
+<section class="sec eyebrowless" id="about"><div class="wrap about">
+  <h2>About me</h2>
+  <div>
+    <p class="about-lead">I develop and run a live management system for a farm business, covering approvals, inventory and finance in one place. I have also built desktop software, command-line tools and explainer videos. Master of IT student at UWA (QS #77). Native Chinese speaker, working in English, available remotely.</p>
+    <p class="about-sign">Cam Zhou</p>
   </div>
 </div></section>
 
-<section class="sec" id="works"><div class="wrap">
-  <div class="sechead"><h2>Selected work</h2></div>
+<section class="sec eyebrowless" id="help"><div class="wrap">
+  <div class="intro"><h2>If this sounds familiar, I can build the system for it</h2><p>Each one comes with a project I have already built. Click through to see the real interface.</p></div>
+  <div class="help">
+    <a class="pc" href="#turtle">
+      <div class="shot"><img src="../img/tf-home-en.jpg" alt="" loading="lazy"></div>
+      <div class="body"><p class="q">The business runs on spreadsheets and manual reconciliation, and nothing adds up or can be traced</p><h3>Admin system plus mini program</h3><p class="a">Approvals, inventory and finance in one system, with staff entering data on their phones on site.</p><span class="go">Case: Farm Management System</span></div>
+    </a>
+    <a class="pc" href="#turtle">
+      <div class="shot"><img src="../img/tf-dashboard-finance-en.jpg" alt="" loading="lazy"></div>
+      <div class="body"><p class="q">To see this month's profit, you wait for someone to tidy up the spreadsheets</p><h3>Business dashboards and data screens</h3><p class="a">Business data turned into charts the owner can read at a glance, ready for a big screen.</p><span class="go">Case: 7 dashboards and a data screen</span></div>
+    </a>
+    <a class="pc" href="#toolkit">
+      <div class="shot"><img src="../img/lt-summary-en.jpg" alt="" loading="lazy"></div>
+      <div class="body"><p class="q">Recordings, videos and documents pile up, and sorting through them takes forever</p><h3>AI tools and automation</h3><p class="a">Language models wired into your workflow: document Q&amp;A, transcription and summaries, and automation for repetitive work.</p><span class="go">Case: Lecture Workbench</span></div>
+    </a>
+    <a class="pc" href="#video">
+      <div class="shot v"><img src="../img/covers/ny-5.jpg" alt="" loading="lazy"></div>
+      <div class="body"><p class="q">Your product or idea is hard to explain, and you want it as a video</p><h3>Explainer videos</h3><p class="a">Product introductions, explainers and course animations, delivered as 4K videos with covers.</p><span class="go">Case: about 20 finished videos</span></div>
+    </a>
+  </div>
+  <p class="also">Also: <span>Company websites and landing pages</span><span>Desktop software</span><span>Browser extensions</span><span>Backend APIs and databases</span><span>AI adoption consulting</span></p>
+</div></section>
 
-  <article class="case" id="turtle">
-    <div class="chead"><div><p class="kind">Business system, solo build, web and WeChat Mini Program</p><h3>Farm Management System</h3></div><p>I turned a farm owner's requirements, one by one, into a single system: approvals (OA), inventory (ERP), finance and analytics, shared by a web back office and a WeChat Mini Program. A real farm uses it every day.</p></div>
-    <div data-gallery>
-      <div class="tabs" role="group" aria-label="Farm Management System screenshots">
+<section class="sec eyebrowless" id="cases"><div class="wrap">
+  <div class="intro"><h2>Real systems, real interfaces</h2><p>Screens from the farm system, Lecture Workbench and Jizhang. Hover to pause. Each one is covered below.</p></div>
+</div>
+  <div class="tunnel" tabindex="0" aria-label="Ring of project screenshots, pauses on hover or focus">
+    <div class="ring">
+      <figure style="--i:0"><img src="../img/tf-home-en.jpg" alt=""></figure>
+      <figure style="--i:1"><img src="../img/tf-screen-en.jpg" alt=""></figure>
+      <figure style="--i:2"><img src="../img/lt-summary-en.jpg" alt=""></figure>
+      <figure style="--i:3"><img src="../img/tf-dashboard-finance-en.jpg" alt=""></figure>
+      <figure style="--i:4"><img src="../img/jz-dashboard-en.jpg" alt=""></figure>
+      <figure style="--i:5"><img src="../img/tf-dashboard-farm-en.jpg" alt=""></figure>
+      <figure style="--i:6"><img src="../img/lt-breakdown-en.jpg" alt=""></figure>
+      <figure style="--i:7"><img src="../img/tf-approvals-en.jpg" alt=""></figure>
+      <figure style="--i:8"><img src="../img/jz-voucher-en.jpg" alt=""></figure>
+      <figure style="--i:9"><img src="../img/tf-trace-en.jpg" alt=""></figure>
+      <figure style="--i:10"><img src="../img/lt-shots-en.jpg" alt=""></figure>
+      <figure style="--i:11"><img src="../img/tf-intro-en.jpg" alt=""></figure>
+      <figure style="--i:12"><img src="../img/jz-trial-balance-en.jpg" alt=""></figure>
+      <figure style="--i:13"><img src="../img/lt-meeting-en.jpg" alt=""></figure>
+      <figure style="--i:14"><img src="../img/jz-balance-sheet-en.jpg" alt=""></figure>
+      <figure style="--i:15"><img src="../img/lt-library-en.jpg" alt=""></figure>
+      <figure style="--i:16"><img src="../img/tf-home-en.jpg" alt=""></figure>
+      <figure style="--i:17"><img src="../img/lt-home-en.jpg" alt=""></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <article class="case" id="turtle"><div class="grid">
+    <div class="txt">
+      <p class="kind">Case: Farm Management System, web admin plus WeChat Mini Program</p>
+      <h3><span style="display:block">Still on spreadsheets and manual reconciliation?</span><span style="display:block">Get a system people use every day</span></h3>
+      <p class="lead">Built for a farm business. Everything used to live in a dozen online spreadsheets reconciled by hand, so the numbers never added up and nothing could be traced. Now staff record on their phones on site, and the owner reads the numbers in the admin system.</p>
+      <dl class="gets">
+        <div><dt>Built around your process</dt><dd>Approvals, inventory, finance and dashboards. Each requirement the owner raises becomes part of the system.</dd></div>
+        <div><dt>Record on the phone, read on the desktop</dt><dd>The admin system and the mini program share one database, so what is recorded on site shows up on the owner's dashboards.</dd></div>
+        <div><dt>One person from requirements to launch</dt><dd>Requirements, development, deployment, then operations and updates after launch, all handled by me.</dd></div>
+      </dl>
+      <ul class="facts"><li class="live">Live, used by the farm every day</li><li>51-page mini program</li><li>7 dashboards</li><li>87 backend APIs</li></ul>
+      <div class="acts"><a class="btn pri sm" href="#contact">Talk about your system</a></div>
+      <p class="note">Source code is private. Screenshots come from a de-branded demo mode with generated data. The live system runs in Chinese for the client; labels are shown in English here.</p>
+    </div>
+    <div class="halo" data-gal>
+      <div class="screen"><img src="../img/tf-home-en.jpg" alt="Home: stock value, headcount and a 12-month purchase and sales trend"></div>
+      <div class="tabs">
         <button aria-pressed="true" data-src="../img/tf-home-en.jpg" data-c="Home: stock value, headcount and a 12-month purchase and sales trend">Home</button>
         <button aria-pressed="false" data-src="../img/tf-screen-en.jpg" data-c="Data screen: tank occupancy by area, live alerts and incubation progress">Data screen</button>
         <button aria-pressed="false" data-src="../img/tf-dashboard-finance-en.jpg" data-c="Finance dashboard: monthly sales, purchases, expenses and net profit">Finance</button>
-        <button aria-pressed="false" data-src="../img/tf-dashboard-farm-en.jpg" data-c="Farm overview: monthly purchases vs sales, asset status, species mix">Farm overview</button>
         <button aria-pressed="false" data-src="../img/tf-approvals-en.jpg" data-c="Approval centre: write-offs and expenses go through approval">Approvals</button>
         <button aria-pressed="false" data-src="../img/tf-trace-en.jpg" data-c="QR traceability page: the photo record and timeline a customer sees after scanning">QR traceability</button>
-        <button aria-pressed="false" data-src="../img/tf-intro-en.jpg" data-c="Product introduction page">Product page</button>
       </div>
-      <div class="shot"><img loading="lazy" decoding="async" src="../img/tf-home-en.jpg" alt="Home: stock value, headcount and a 12-month purchase and sales trend"></div>
-      <p class="shotcap" data-cap>Home: stock value, headcount and a 12-month purchase and sales trend</p>
+      <p class="shotcap">Home: stock value, headcount and a 12-month purchase and sales trend</p>
     </div>
-    <div class="mods">
-      <div><b>Approvals and tasks (OA)</b><span>Write-offs and expenses are approved online. Problems found in inspections become tasks with tiered sign-off and WeChat notifications.</span></div>
-      <div><b>Inventory (ERP)</b><span>Every animal's intake, sale and write-off is recorded, and every hatchling traces back to its breeding pair.</span></div>
-      <div><b>Finance</b><span>Value per animal and profit per year are calculated automatically, alongside expenses and cash accounts.</span></div>
-      <div><b>Tracking and analysis</b><span>Data builds up over time across 7 dashboards and a big-screen view the owner runs the business on. Customers can scan a QR code for a traceability page.</span></div>
+  </div></article>
+
+  <article class="case flip" id="video"><div class="grid">
+    <div class="txt">
+      <p class="kind">Explainer videos</p>
+      <h3><span style="display:block">What you want to explain,</span><span style="display:block">as a video ready to publish</span></h3>
+      <p class="lead">Product introductions, explainers and course animations. The covers circling the player are from videos already published.</p>
+      <dl class="gets">
+        <div><dt>Ready-to-publish videos</dt><dd>4K in landscape and portrait, each with and without subtitles.</dd></div>
+        <div><dt>Covers and copy included</dt><dd>Covers in three aspect ratios, a post caption and a delivery sheet.</dd></div>
+        <div><dt>No copyright or quality surprises</dt><dd>Music and sound effects are synthesised, with no licensed assets. Before delivery, loudness and subtitle placement are checked, and the voiceover is matched to the script word by word.</dd></div>
+      </dl>
+      <ul class="facts"><li class="live">Used by 3 accounts</li><li>About 20 videos so far</li><li>About 5 hours per video</li></ul>
+      <div class="acts"><a class="btn pri sm" href="#contact">Talk about your video</a></div>
     </div>
-    <div class="cols">
-      <div><h4>The problem</h4><p>Where each animal came from and where it went, which pair produced each hatchling, what each animal was worth and what the farm earned each year: all of it lived in a dozen shared spreadsheets and manual reconciliation. Nothing added up, and nothing could be traced.</p></div>
-      <div><h4>What was delivered</h4><p>A web back office and a 51-page WeChat Mini Program. Staff record on site from their phones, and the owner reads the numbers in the back office. It is live and used daily.</p></div>
-      <div><h4>My role</h4><p>Sole developer: requirements with the owner, back office, Mini Program, database and APIs, deployment, and ongoing maintenance and iteration.</p></div>
+    <div class="orbit">
+      <div class="ring2" aria-hidden="true">
+        <figure style="--i:0"><img src="../img/covers/ny-1.jpg" alt=""></figure>
+        <figure style="--i:1"><img src="../img/covers/sy-1.jpg" alt=""></figure>
+        <figure style="--i:2"><img src="../img/covers/ny-2.jpg" alt=""></figure>
+        <figure style="--i:3"><img src="../img/covers/sy-2.jpg" alt=""></figure>
+        <figure style="--i:4"><img src="../img/covers/ny-3.jpg" alt=""></figure>
+        <figure style="--i:5"><img src="../img/covers/sy-5.jpg" alt=""></figure>
+        <figure style="--i:6"><img src="../img/covers/ny-4.jpg" alt=""></figure>
+        <figure style="--i:7"><img src="../img/covers/sy-4.jpg" alt=""></figure>
+        <figure style="--i:8"><img src="../img/covers/ny-5.jpg" alt=""></figure>
+        <figure style="--i:9"><img src="../img/covers/sy-6.jpg" alt=""></figure>
+        <figure style="--i:10"><img src="../img/covers/sy-3.jpg" alt=""></figure>
+        <figure style="--i:11"><img src="../img/covers/sy-7.jpg" alt=""></figure>
+      </div>
+      <div class="reel"><video id="reel" src="../img/vd-007.mp4" poster="../img/vd-007.jpg" autoplay muted loop playsinline preload="metadata" aria-label="First 35 seconds of episode 7 of my channel, “Don’t ask again”"></video><button type="button" class="snd" id="snd" aria-pressed="false">Sound on</button></div>
     </div>
-    <ul class="facts"><li class="live">Live, used daily by a real farm</li><li>51-page Mini Program</li><li>7 dashboards</li><li>87 backend APIs</li><li>35 data models</li><li>Automated tests and CI</li></ul>
-    <p class="stack"><span>Stack</span>Next.js 15, React 19, Ant Design, Prisma, PostgreSQL, Taro, Docker, Alibaba Cloud OSS, WeChat notifications</p>
-    <p class="note">Source code is private. Screenshots come from a de-branded demo mode with generated data. The live system runs in Chinese for the client; labels are shown in English here.</p>
+  </div>
   </article>
 
-  <article class="case" id="video">
-    <div class="chead"><div><p class="kind">Video production pipeline</p><h3>Video Production Pipeline</h3></div><p>I built a short-video channel from zero and produced all of its videos. Explainer videos now ship reliably through one pipeline, which runs across 3 channels.</p></div>
-    <div class="frames">
-      <figure><video src="../img/vd-clip.mp4" poster="../img/vd-1.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="First 22 seconds of a finished episode"></video></figure>
-      <figure><img loading="lazy" decoding="async" src="../img/vd-2.jpg" alt="Frame: a command inside a settings file"></figure>
-      <figure><img loading="lazy" decoding="async" src="../img/vd-3.jpg" alt="Frame: more than 2,500 leaked keys found"></figure>
-      <figure><img loading="lazy" decoding="async" src="../img/vd-4.jpg" alt="Frame: three options in a confirmation dialog"></figure>
+  <article class="case" id="toolkit"><div class="grid">
+    <div class="txt">
+      <p class="kind">Case: Lecture Workbench, AI tool, open source</p>
+      <h3><span style="display:block">Long videos and meeting recordings,</span><span style="display:block">turned into notes that jump back to the source</span></h3>
+      <p class="lead">Paste a link and get a summary that jumps back to the exact second. It works for lectures, meetings and short-video script breakdowns. I can build AI tools like this around your own work too.</p>
+      <dl class="gets">
+        <div><dt>Timestamps you can trust</dt><dd>Every timestamp is checked after writing. Click any of them to jump to that second in the video.</dd></div>
+        <div><dt>No API key needed</dt><dd>Runs on the Claude Code, Codex or DeepSeek account you already have, or on an API.</dd></div>
+        <div><dt>Dialects and slides too</dt><dd>Lectures in dialects such as Sichuanese or Cantonese can go through Alibaba Cloud Bailian for recognition, and slides alone (PDF or PPT) are enough for revision notes.</dd></div>
+      </dl>
+      <ul class="facts"><li>Open source</li><li>Mac and Windows</li><li>Chinese and English</li><li>64 tests</li></ul>
+      <div class="acts"><a class="btn pri sm" href="#contact">Talk about your AI tool</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit">View code on GitHub</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-mac.zip" data-dl="mac">Download for Mac</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-windows.zip" data-dl="win">Download for Windows</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/blob/main/docs/guide/Guide.en.pdf">Illustrated guide</a><span class="note">Screenshots use public videos: MIT OpenCourseWare and 3Blue1Brown lectures, a public Bilibili short and GitLab's public team meetings. Meeting templates adapted from the open-source Meetily.</span></div>
     </div>
-    <p class="shotcap" style="margin-top:-16px">Left: the first 22 seconds of a finished episode (tap for sound). Right: frames from the same episode. Visuals are generated with code, and subtitles are aligned word by word with the voiceover. The channels are Chinese-language.</p>
-    <ol class="pipe" aria-label="Production steps">
-      <li>Topic</li><li>Reference breakdown</li><li>Script and review</li><li>Voiceover</li><li>Visuals</li><li>Self-check</li><li>Render and cover</li><li>Publishing pack</li><li>Data review</li>
-    </ol>
-    <div class="cols">
-      <div><h4>The problem</h4><p>Making videos alone, every step (script, voice, visuals, subtitles, cover) depended on feel. Quality swung up and down, and there was no way to tell which step went wrong.</p></div>
-      <div><h4>What I built</h4><p>Production is split into fixed steps, each with a defined output and acceptance check. Before export, scripts check loudness, subtitle position and whether the narration matches the script. After release, data is reviewed at day 1, 3 and 7, and the lessons feed the next episode's standards.</p></div>
-      <div><h4>Each delivery</h4><p>A 4K video with and without subtitles, covers in three aspect ratios, publishing copy and a delivery sheet. Music and sound effects are synthesised in-house, so there is no licensed material.</p></div>
-    </div>
-    <ul class="facts"><li class="live">Used on 3 channels</li><li>About 20 videos</li><li>About 5 hours per episode</li><li>4K landscape and portrait</li></ul>
-    <p class="stack"><span>Stack</span>Remotion, React, whisper, ffmpeg, Claude Code skill</p>
-    <p class="note">Next: bring talking-head video editing into the same pipeline.</p>
-  </article>
-
-  <article class="case" id="toolkit">
-    <div class="chead"><div><p class="kind">AI workflow, local web app</p><h3>Lecture Workbench</h3></div><p>Paste a link, get a summary that jumps back to the exact second: lecture summaries, script breakdowns, shot breakdowns and meeting notes.</p></div>
-    <div data-gallery>
-      <div class="tabs" role="group" aria-label="Lecture Workbench screenshots">
+    <div class="halo" data-gal>
+      <div class="screen"><img src="../img/lt-summary-en.jpg" alt="Summary page"></div>
+      <div class="tabs">
         <button aria-pressed="true" data-src="../img/lt-summary-en.jpg" data-c="Summary: progress and timing for each step, a timestamped summary, and chapters that jump back into the video">Summary</button>
         <button aria-pressed="false" data-src="../img/lt-breakdown-en.jpg" data-c="Script breakdown: a short video split sentence by sentence; segments by role on the right, with seconds, word counts and pace computed by code">Script breakdown</button>
         <button aria-pressed="false" data-src="../img/lt-shots-en.jpg" data-c="Shot breakdown: a contact sheet at 2 frames per second, followed by machine-measured cuts and rhythm, a per-shot log, the first 5 seconds and shot specs worth borrowing">Shot breakdown</button>
         <button aria-pressed="false" data-src="../img/lt-meeting-en.jpg" data-c="Meeting notes: summary, decisions and action items, each tied to a timestamp">Meeting notes</button>
-        <button aria-pressed="false" data-src="../img/lt-home-en.jpg" data-c="New summary: paste a YouTube, Twitch, Bilibili or lecture-capture link, pick a template, or drop in a file">New summary</button>
-        <button aria-pressed="false" data-src="../img/lt-library-en.jpg" data-c="Library: every summary, filterable by source and status">Library</button>
       </div>
-      <div class="shot"><img loading="lazy" decoding="async" src="../img/lt-summary-en.jpg" alt="Summary: progress and timing for each step, a timestamped summary, and chapters that jump back into the video"></div>
-      <p class="shotcap" data-cap>Summary: progress and timing for each step, a timestamped summary, and chapters that jump back into the video</p>
+      <p class="shotcap">Summary: progress and timing for each step, a timestamped summary, and chapters that jump back into the video</p>
     </div>
-    <div class="cols">
-      <div><h4>The problem</h4><p>Lecture recordings are too long to review, and when you ask an AI to summarise one directly, the timestamps are often made up. Most students also have a ChatGPT or Claude plan rather than an API key.</p></div>
-      <div><h4>What I built</h4><p>Paste a link and it uses the site's subtitles, or transcribes the audio on your own machine. The summary is written by the Claude Code, Codex or DeepSeek Harness account you're already signed in to (or any API), then every timestamp is checked and the AI fixes anything off. Click a timestamp and the video jumps to that second. Besides lecture summaries it can break down a short video sentence by sentence (seconds, word counts and pace computed by code, not estimated by the AI), with a relative score against the creator's usual numbers; several breakdowns become a summary table and a side-by-side comparison. A shot breakdown gives a contact sheet, machine-measured cuts and rhythm, a per-shot log and frame-by-frame measurement of entry motion, with anything it can't measure marked as an estimate. It also writes meeting notes in five formats. A final pass checks names of people and companies, which speech recognition often mishears: confident fixes are applied with the original transcription noted, and uncertain ones are listed for you to check. Picked the wrong template? "Reuse as…" makes another summary from the transcript you already have. Lecture summaries can use the slides (PDF or PowerPoint), slides alone can become revision notes, and for local videos the on-screen text is read too; when Claude writes, it looks at the screenshots itself. Then an independent reviewer checks the summary. Every issue it raises must quote the materials and is double-checked twice: a change is made only when both checks agree, and anything uncertain is marked "to check" in place. Things the lecturer got wrong, like a misspoken number, are not copied into the summary. Short videos get a quick review that finishes in a minute or two. Recordings in Chinese dialects such as Sichuanese, Minnan or Cantonese can be transcribed with Alibaba Cloud instead. With several lectures queued, transcription runs one at a time while writing and review overlap. Summaries export to PDF, Word and Markdown, and maths formulas render properly.</p></div>
-      <div><h4>My role</h4><p>Designed and built it end to end: the backend and task queue, the subtitle and transcription pipeline, four AI integrations (Claude Code, Codex, DeepSeek Harness, any API), four templates, the bilingual interface, first-run environment checks (recommending an AI based on your time zone), double-click installers for Mac and Windows (with mirrors for mainland China), one-click in-app updates (served from npmmirror in mainland China, no VPN needed) and illustrated beginner guides.</p></div>
-    </div>
-    <ul class="facts"><li>Open source</li><li>No API key with a Claude, ChatGPT or DeepSeek sign-in</li><li>YouTube, Twitch, Bilibili, lecture capture</li><li>Lectures, script breakdowns, shot breakdowns, meetings</li><li>Name checking</li><li>PDF / PowerPoint slides, screenshots and multi-round review</li><li>Chinese dialects</li><li>PDF / Word / Markdown export</li><li>One-click in-app updates</li><li>English and Chinese</li><li>64 tests</li></ul>
-    <p class="stack"><span>Stack</span>Python, FastAPI, SQLite, yt-dlp, whisper.cpp, ffmpeg, NumPy, KaTeX, python-docx, Claude Code / Codex / DeepSeek, Alibaba Cloud Model Studio</p>
-    <div class="acts"><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit">View code on GitHub</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-mac.zip" data-dl="mac">Download for Mac</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-windows.zip" data-dl="win">Download for Windows</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/blob/main/docs/guide/Guide.en.pdf">Illustrated guide</a><span class="note">Screenshots use public videos: MIT OpenCourseWare and 3Blue1Brown lectures, a public Bilibili short and GitLab's public team meetings. Meeting templates adapted from the open-source Meetily.</span></div>
-  </article>
+  </div></article>
 
-  <article class="case" id="jizhang">
-    <div class="chead"><div><p class="kind">Desktop app, open source</p><h3>Jizhang Bookkeeping</h3></div><p>Offline bookkeeping software for small businesses. Install it and start.</p></div>
-    <div data-gallery>
-      <div class="tabs" role="group" aria-label="Jizhang screenshots">
+  <article class="case flip" id="jizhang"><div class="grid">
+    <div class="txt">
+      <p class="kind">Case: Jizhang, desktop bookkeeping app, open source</p>
+      <h3><span style="display:block">Bookkeeping for small companies,</span><span style="display:block">no internet required</span></h3>
+      <p class="lead">Offline bookkeeping software for small businesses and bookkeepers. Install it and start.</p>
+      <dl class="gets">
+        <div><dt>Enter vouchers, get the reports</dt><dd>Trial balance, general ledger, subsidiary ledgers and the three financial statements are generated automatically.</dd></div>
+        <div><dt>Calm month-end</dt><dd>One-click profit and loss carry-forward, and closed periods are locked.</dd></div>
+        <div><dt>Your data stays with you</dt><dd>No internet, no database server. Each set of books is one file, so copying it is the backup.</dd></div>
+      </dl>
+      <ul class="facts"><li>Windows installer</li><li>66 preset accounts</li><li>MIT licence</li></ul>
+      <div class="acts"><a class="btn pri sm" href="#contact">Talk about the software you need</a><a class="btn sm" href="https://github.com/camzhou831-star/jizhang">View code on GitHub</a><a class="btn sm" href="https://github.com/camzhou831-star/jizhang/releases/latest">Download for Windows</a><span class="note">The company in the screenshots is a fictional demo set of books. The app runs in Chinese; labels are shown in English here.</span></div>
+    </div>
+    <div class="halo" data-gal>
+      <div class="screen"><img src="../img/jz-dashboard-en.jpg" alt="Dashboard"></div>
+      <div class="tabs">
         <button aria-pressed="true" data-src="../img/jz-dashboard-en.jpg" data-c="Dashboard: cash, income and net profit for the year, recent vouchers">Dashboard</button>
         <button aria-pressed="false" data-src="../img/jz-voucher-en.jpg" data-c="Voucher entry: debit and credit balance check, amount in words">Vouchers</button>
         <button aria-pressed="false" data-src="../img/jz-trial-balance-en.jpg" data-c="Trial balance: opening, movement for the period and closing">Trial balance</button>
         <button aria-pressed="false" data-src="../img/jz-balance-sheet-en.jpg" data-c="Balance sheet, following the Chinese small-business accounting standard">Balance sheet</button>
       </div>
-      <div class="shot"><img loading="lazy" decoding="async" src="../img/jz-dashboard-en.jpg" alt="Dashboard: cash, income and net profit for the year, recent vouchers"></div>
-      <p class="shotcap" data-cap>Dashboard: cash, income and net profit for the year, recent vouchers</p>
+      <p class="shotcap">Dashboard: cash, income and net profit for the year, recent vouchers</p>
     </div>
-    <div class="cols">
-      <div><h4>The problem</h4><p>Small businesses and freelance bookkeepers wanted a tool that needs no internet and no database server, with books they can copy away as a backup.</p></div>
-      <div><h4>What I built</h4><p>Enter vouchers and it generates the trial balance, general ledger, sub-ledgers and three financial statements. It supports one-click profit and loss carry-forward and period locking, and each set of books is a single file.</p></div>
-      <div><h4>My role</h4><p>Designed and built all of it, including the accounting engine, the rules behind the three statements and the Windows installer.</p></div>
-    </div>
-    <ul class="facts"><li>Windows installer</li><li>66 preset accounts</li><li>Automated tests and CI</li><li>MIT licence</li></ul>
-    <p class="stack"><span>Stack</span>Electron, Vue 3, Element Plus, TypeScript, sql.js</p>
-    <div class="acts"><a class="btn sm" href="https://github.com/camzhou831-star/jizhang">View code on GitHub</a><a class="btn sm" href="https://github.com/camzhou831-star/jizhang/releases/latest">Download for Windows</a><span class="note">The company in the screenshots is a fictional demo set of books. The app runs in Chinese; labels are shown in English here.</span></div>
-  </article>
-</div></section>
+  </div></article>
+</section>
 
-<section class="sec" id="more"><div class="wrap">
-  <div class="sechead"><h2>More work</h2></div>
+<section class="sec eyebrowless" id="more"><div class="wrap">
+  <div class="intro"><h2>More work</h2><p>Other things I have built. Client projects are described without screenshots, as agreed.</p></div>
   <div class="rows">
     <div class="row"><p class="kind">Desktop app, AI integration</p><h3>AI Workbench</h3><p>A local AI workbench. It reads and writes an Obsidian knowledge base, with an approval step before AI changes are saved; connects to local models and several cloud providers; transcribes audio and video; and exports PowerPoint, Word and Excel.</p><div class="side">Windows + macOS installers, about 287 tests<br>React, FastAPI, Electron, Ollama</div></div>
     <div class="row"><p class="kind">Browser extension</p><h3>Web Clipper</h3><p>Saves the page you are reading as clean Markdown. It uses site-specific adapters, falls back to generic article extraction, and can save images locally.</p><div class="side">Chrome and Edge, 95 tests and CI<br>WXT, React, TypeScript, Turndown</div></div>
@@ -380,23 +481,8 @@ h1{max-width:18em}
   </div>
 </div></section>
 
-<section class="sec" id="work"><div class="wrap">
-  <div class="sechead"><h2>What I do</h2><p>Each item links to work I have already done. If your need is not listed, get in touch anyway.</p></div>
-  <div class="svc">
-    <div><h3>OA and ERP systems</h3><p>Approval flows, inventory, finance, permissions and reports, built around how your business actually runs.</p><a href="#turtle">Done: Farm Management System</a></div>
-    <div><h3>WeChat Mini Programs</h3><p>Sharing one database with your back office, so staff can record on site from their phones.</p><a href="#turtle">Done: 51-page farm Mini Program</a></div>
-    <div><h3>Websites and landing pages</h3><p>Product pages, company sites and campaign pages that work on both phone and desktop.</p><a href="#turtle">Done: farm product page, this site</a></div>
-    <div><h3>Dashboards and data screens</h3><p>Business data turned into charts an owner can read at a glance, ready for a wall screen.</p><a href="#turtle">Done: 7 dashboards, a data screen</a></div>
-    <div><h3>Backend APIs and databases</h3><p>API design, data modelling, multi-tenant isolation, WeChat and cloud storage integration, and deployment.</p><a href="#more">Done: 87 APIs, multi-tenant platform</a></div>
-    <div><h3>AI tools and automation</h3><p>LLMs wired into your workflow: document Q&amp;A, transcription and summaries, and automation of repetitive work.</p><a href="#toolkit">Done: Lecture Workbench, AI Workbench</a></div>
-    <div><h3>Desktop apps and browser extensions</h3><p>Windows and macOS software that works offline, plus Chrome and Edge extensions.</p><a href="#jizhang">Done: Jizhang, Web Clipper</a></div>
-    <div><h3>Explainer videos</h3><p>Product demos, explainers and course animations, delivered as 4K video with covers.</p><a href="#video">Done: about 20 videos</a></div>
-    <div><h3>AI adoption consulting</h3><p>Work out which roles should use AI first, plan the training and a pilot, and help run the first pilot.</p><a href="#more">Ready: playbook and course materials</a></div>
-  </div>
-</div></section>
-
-<section class="sec" id="process"><div class="wrap">
-  <div class="sechead"><h2>How we work</h2></div>
+<section class="sec eyebrowless" id="process"><div class="wrap">
+  <div class="intro"><h2>How we work</h2><p>Price and timeline are agreed before work starts, and you see progress every week.</p></div>
   <ol class="steps">
     <li><b>Talk it through</b><span>Tell me how things work today and where it hurts. I will ask where the data lives and who uses it.</span></li>
     <li><b>Prototype and quote</b><span>A clickable prototype or storyboard first. Once the scope is agreed, a fixed price and timeline.</span></li>
@@ -405,59 +491,29 @@ h1{max-width:18em}
   </ol>
 </div></section>
 
-<section class="end" id="contact"><div class="wrap">
-  <div>
-    <h2>Have a system, tool or video in mind? Let's talk.</h2>
-    <p class="sub">Email is the fastest way to reach me. I am in Perth (UTC+8) and reply as soon as I see your message.</p>
-    <div class="mail">
-      <span class="addr" id="mail-addr">camzhou831@gmail.com</span>
-      <button class="btn pri" type="button" id="mail-copy">Copy email</button>
-      <a class="btn" href="https://www.linkedin.com/in/cam-zhou-94485a44b/">LinkedIn</a>
-      <a class="btn" href="https://contra.com/cam_zhou_c8rbq0z1">Contra</a>
-      <a class="btn" href="https://github.com/camzhou831-star">GitHub</a>
+<section class="end" id="contact">
+  <div class="wrap"><div class="contact">
+    <div>
+      <h2>Have a system, tool or video in mind? Let's talk.</h2>
+      <p class="sub">Email is the fastest way to reach me. I am in Perth (UTC+8) and reply as soon as I see your message.</p>
+      <div class="mail">
+        <span class="addr" id="mail-addr">camzhou831@gmail.com</span>
+        <button class="btn pri" type="button" id="mail-copy">Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/cam-zhou-94485a44b/">LinkedIn</a>
+        <a class="btn" href="https://contra.com/cam_zhou_c8rbq0z1">Contra</a>
+        <a class="btn" href="https://github.com/camzhou831-star">GitHub</a>
+      </div>
     </div>
-  </div>
-</div></section>
+  </div></div>
+  <div class="horizon" aria-hidden="true"></div>
+</section>
 
 <dialog id="dl-dlg" class="dl-dlg" aria-label="download"></dialog>
 
 <footer><div class="wrap"><span>Cam Zhou, November 2026</span><span>All data in screenshots is demo data</span></div></footer>
 
 <script>
-// 深浅色：默认跟随系统，按钮可手动切换并记住
-(function(){
-  var r=document.documentElement, b=document.getElementById('theme'), mq=matchMedia('(prefers-color-scheme: dark)');
-  function cur(){return r.dataset.theme||(mq.matches?'dark':'light')}
-  function paint(){b.setAttribute('aria-pressed',cur()==='dark'?'true':'false')}
-  b.addEventListener('click',function(){r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}paint()});
-  if(mq.addEventListener) mq.addEventListener('change',paint);
-  paint();
-})();
-// 首屏台账：指到哪一行，截图就换成哪个作品
-(function(){
-  var rows=document.querySelectorAll('.ledger tbody tr'), fr=document.getElementById('pv'), main=document.getElementById('pv-main'), ph=document.getElementById('pv-phone'), cap=document.getElementById('pv-cap');
-  rows.forEach(function(tr){
-    var pre=new Image(); pre.src=tr.dataset.src;
-    function show(){
-      rows.forEach(function(x){x.classList.toggle('on',x===tr)});
-      main.src=tr.dataset.src; main.alt=tr.dataset.cap; cap.textContent=tr.dataset.cap;
-      if(tr.dataset.fit) fr.dataset.fit=tr.dataset.fit; else delete fr.dataset.fit;
-      ph.hidden=!tr.dataset.phone;
-    }
-    tr.addEventListener('mouseenter',show); tr.addEventListener('focusin',show);
-  });
-})();
-// 系统开了"减少动态效果"时，视频不自动播放
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}
-document.querySelectorAll('[data-gallery]').forEach(function(g){
-  var img=g.querySelector('.shot img'), cap=g.querySelector('[data-cap]');
-  g.querySelectorAll('.tabs button').forEach(function(b){
-    b.addEventListener('click',function(){
-      img.src=b.dataset.src; img.alt=b.dataset.c; cap.textContent=b.dataset.c;
-      g.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false')});
-    });
-  });
-});
 var mc=document.getElementById('mail-copy'), ma=document.getElementById('mail-addr');
 if(mc){mc.addEventListener('click',function(){
   var done=function(){mc.textContent='Copied';setTimeout(function(){mc.textContent='Copy email'},1800)};
@@ -515,6 +571,29 @@ if(mc){mc.addEventListener('click',function(){
     a.addEventListener('click',function(){var w=a.getAttribute('data-dl'); setTimeout(function(){open(w)},150)});   // 不拦下载,稍后弹窗
   });
 })();
+document.querySelectorAll('[data-gal]').forEach(function(g){
+  var img=g.querySelector('.screen img'),cap=g.querySelector('.shotcap');
+  g.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      g.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');img.src=b.dataset.src;img.alt=b.dataset.c;cap.textContent=b.dataset.c;
+    });
+  });
+});
+(function(){var v=document.getElementById('reel'),b=document.getElementById('snd');b.addEventListener('click',function(){v.muted=!v.muted;if(v.paused)v.play();b.textContent=v.muted?'Sound on':'Sound off';b.setAttribute('aria-pressed',String(!v.muted))})})();
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var st=document.querySelector('.stage'),d=st&&st.querySelector('.desk');
+  if(d&&matchMedia('(hover:hover)').matches){
+    d.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';
+    document.querySelector('.hero').addEventListener('mousemove',function(e){
+      var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      d.style.transform='rotateY('+(-16+x*8).toFixed(2)+'deg) rotateX('+(4-y*6).toFixed(2)+'deg)';
+    });
+  }
+  document.querySelectorAll('.pc').forEach(function(c){
+    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  });
+})();
 </script>
-
 </html>
