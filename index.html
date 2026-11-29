@@ -83,15 +83,15 @@ h1 .lit{background:linear-gradient(100deg,#fff 10%,#bfeedd 55%,var(--glow) 100%)
 .sec .intro{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
 .sec .intro p{color:var(--dim);max-width:30em}
 
-/* 截图隧道：在圆柱内部看一圈截图 */
-.tunnel{position:relative;height:460px;margin-top:48px;perspective:640px;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.tunnel{--R:760px;--w:262px}
-.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(var(--R)) rotateY(0deg);animation:spin 90s linear infinite}
-.tunnel:hover .ring,.tunnel:focus-within .ring{animation-play-state:paused}
-.ring figure{position:absolute;margin:0;width:var(--w);aspect-ratio:16/10;left:calc(var(--w)/-2);top:calc(var(--w)*-.3125);border-radius:10px;overflow:hidden;backface-visibility:hidden;box-shadow:0 0 0 1px #ffffff1f;transform:rotateY(calc(var(--i)*20deg)) translateZ(calc(var(--R)*-1))}
-.ring img{width:100%;height:100%;object-fit:cover}
-@keyframes spin{to{transform:translateZ(var(--R)) rotateY(-360deg)}}
+/* 截图滚动条：从左往右依次滑过 */
+.marquee{position:relative;margin-top:48px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;width:max-content;padding:24px 0;animation:slide 110s linear infinite}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+.track figure{flex:none;margin:0 22px 0 0;width:380px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #ffffff1f,0 24px 60px -24px #000;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.track figure:hover{transform:translateY(-6px)}
+.track img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes slide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .tunnel-cap{margin-top:16px;color:var(--dim);font-size:14px;text-align:center}
 
 /* 作品 */
@@ -118,14 +118,26 @@ h1 .lit{background:linear-gradient(100deg,#fff 10%,#bfeedd 55%,var(--glow) 100%)
 .shotcap{margin-top:12px;color:var(--dim);font-size:14px;min-height:1.75em}
 
 /* 放映厅：竖版画面环绕主视频 */
-.orbit{position:relative;height:640px;perspective:1400px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.orbit .ring2{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-6deg) rotateY(0);animation:spin2 50s linear infinite}
-.orbit .ring2 figure{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;margin:0;width:140px;aspect-ratio:3/4;left:-70px;top:-93px;border-radius:12px;overflow:hidden;opacity:.9;box-shadow:0 0 0 1px #ffffff22;transform:rotateY(calc(var(--i)*30deg)) translateZ(350px)}
+.case.wide .grid{grid-template-columns:minmax(0,1fr);gap:40px}
+.case.wide .txt{order:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;align-items:start}
+.case.wide .txt>*{grid-column:1}
+.case.wide .txt .gets{grid-column:2;grid-row:1 / span 6;margin-top:0}
+/* 视频封面圆柱：站在圆柱里看一圈封面，播放器在正中 */
+.orbit{--R:900px;--w:190px;position:relative;width:100vw;margin-left:calc(50% - 50vw);height:600px;perspective:700px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.orbit .ring2{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(var(--R)) rotateY(0deg);animation:spin2 120s linear infinite}
+.orbit:hover .ring2{animation-play-state:paused}
+.orbit .ring2 figure{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;margin:0;width:var(--w);aspect-ratio:3/4;left:calc(var(--w)/-2);top:calc(var(--w)*-.6667);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #ffffff22;transform:rotateY(calc(var(--i)*15deg)) translateZ(calc(var(--R)*-1))}
 .orbit .ring2 img{width:100%;height:100%;object-fit:cover}
-@keyframes spin2{to{transform:rotateX(-6deg) rotateY(360deg)}}
-.orbit .reel{position:absolute;z-index:2;left:50%;top:50%;width:250px;aspect-ratio:9/16;transform:translate(-50%,-50%);border-radius:24px;overflow:hidden;background:#000;box-shadow:0 60px 120px -30px #000,0 0 0 1px #ffffff33,0 0 120px -10px #3ddc9755}
-.orbit .reel video{width:100%;height:100%;object-fit:cover;display:block}
-.snd{position:absolute;left:12px;bottom:12px;font:500 13px/1 var(--sans);color:#fff;background:#000a;border:1px solid #ffffff40;border-radius:999px;padding:8px 12px;cursor:pointer;backdrop-filter:blur(6px)}
+@keyframes spin2{to{transform:translateZ(var(--R)) rotateY(360deg)}}
+.orbit .ring2 figure .cv{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.orbit .ring2 figure .cv::after{content:"";position:absolute;inset:0;background:#0006 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23000a' stroke='%23fff6'/%3E%3Cpath d='M26 21v22l18-11z' fill='%23fff'/%3E%3C/svg%3E") center/56px no-repeat;opacity:0;transition:opacity .25s}
+.orbit .ring2 figure .cv:hover::after,.orbit .ring2 figure .cv:focus-visible::after{opacity:1}
+.orbit .ring2 figure .cv:focus-visible{outline:3px solid var(--acc,#3ddc97);outline-offset:-3px}
+.clip-dlg{padding:0;border:0;background:none;max-width:none;max-height:none;overflow:visible}
+.clip-dlg::backdrop{background:#000d;backdrop-filter:blur(6px)}
+.clip-dlg video{display:block;max-width:min(1200px,92vw);max-height:80vh;width:auto;height:auto;border-radius:14px;background:#000;box-shadow:0 30px 80px #000c}
+.clip-dlg .cap{margin:12px 0 0;color:#cfd8d3;font-size:15px;text-align:center}
+.clip-dlg .x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff40;background:#111a;color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .gets{display:grid;gap:14px;margin:26px 0 0}
 .gets>div{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:14px 16px;border-radius:12px;background:#ffffff06;border:1px solid var(--line2)}
 .gets>div::before{content:"";grid-row:1/3;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px var(--glow)}
@@ -209,18 +221,18 @@ footer{border-top:1px solid var(--line2);padding-block:28px;color:var(--dim);fon
   .case.flip .txt{order:0}
   .stage{height:auto;aspect-ratio:16/11;max-width:560px;width:100%}
   .stage .desk{top:50%;width:96%}
-  .tunnel{--R:620px;--w:220px;height:360px;perspective:600px}
-  .orbit{height:560px;perspective:1000px}
-  .orbit .ring2 figure{width:96px;left:-48px;top:-64px;transform:rotateY(calc(var(--i)*30deg)) translateZ(260px)}
+  .track figure{width:250px;margin-right:14px}
+  .orbit{--R:560px;--w:120px;height:460px;perspective:480px}
+  .case.wide .txt{display:block}
   .stage .chip{display:none}
-  .orbit .reel{width:230px}
   .caps{grid-template-columns:minmax(0,1fr)}
   .sec{padding-block:88px 24px}
   .case{padding-block:72px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .ring,.ring2{animation:none!important}
+  .track,.ring2{animation:none!important}
+  .marquee{overflow-x:auto}
   .pc,.pc .shot img,.stage .desk{transition:none!important}
 }
 
@@ -334,26 +346,42 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
 <section class="sec eyebrowless" id="cases"><div class="wrap">
   <div class="intro"><h2>这些是在用系统的真实截图</h2><p>来自龟场后台、课程总结工作台和简账。鼠标停上去会暂停，下面逐个介绍。</p></div>
 </div>
-  <div class="tunnel" tabindex="0" aria-label="作品截图环带，悬停或聚焦时暂停">
-    <div class="ring">
-      <figure style="--i:0"><img src="img/tf-home.jpg" alt=""></figure>
-      <figure style="--i:1"><img src="img/tf-screen.jpg" alt=""></figure>
-      <figure style="--i:2"><img src="img/lt-summary.jpg" alt=""></figure>
-      <figure style="--i:3"><img src="img/tf-dashboard-finance.jpg" alt=""></figure>
-      <figure style="--i:4"><img src="img/jz-dashboard.jpg" alt=""></figure>
-      <figure style="--i:5"><img src="img/tf-dashboard-farm.jpg" alt=""></figure>
-      <figure style="--i:6"><img src="img/lt-breakdown.jpg" alt=""></figure>
-      <figure style="--i:7"><img src="img/tf-approvals.jpg" alt=""></figure>
-      <figure style="--i:8"><img src="img/jz-voucher.jpg" alt=""></figure>
-      <figure style="--i:9"><img src="img/tf-trace.jpg" alt=""></figure>
-      <figure style="--i:10"><img src="img/lt-shots.jpg" alt=""></figure>
-      <figure style="--i:11"><img src="img/tf-intro.jpg" alt=""></figure>
-      <figure style="--i:12"><img src="img/jz-trial-balance.jpg" alt=""></figure>
-      <figure style="--i:13"><img src="img/lt-meeting.jpg" alt=""></figure>
-      <figure style="--i:14"><img src="img/jz-balance-sheet.jpg" alt=""></figure>
-      <figure style="--i:15"><img src="img/lt-library.jpg" alt=""></figure>
-      <figure style="--i:16"><img src="img/tf-home.jpg" alt=""></figure>
-      <figure style="--i:17"><img src="img/lt-home.jpg" alt=""></figure>
+  <div class="marquee" tabindex="0" aria-label="作品截图滚动条，悬停或聚焦时暂停">
+    <div class="track">
+      <figure><img src="img/tf-home.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/tf-screen.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/lt-summary.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/tf-dashboard-finance.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/jz-dashboard.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/tf-dashboard-farm.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/lt-breakdown.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/tf-approvals.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/jz-voucher.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/tf-trace.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/lt-shots.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/tf-intro.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/jz-trial-balance.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/lt-meeting.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/jz-balance-sheet.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/lt-library.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/lt-home.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/tf-home.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/tf-screen.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/lt-summary.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/tf-dashboard-finance.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/jz-dashboard.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/tf-dashboard-farm.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/lt-breakdown.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/tf-approvals.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/jz-voucher.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/tf-trace.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/lt-shots.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/tf-intro.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/jz-trial-balance.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/lt-meeting.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/jz-balance-sheet.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/lt-library.jpg" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/lt-home.jpg" alt="" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -386,11 +414,11 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
     </div>
   </div></article>
 
-  <article class="case flip" id="video"><div class="grid">
+  <article class="case wide" id="video"><div class="grid">
     <div class="txt">
       <p class="kind">讲解视频</p>
       <h3><span style="display:block">你想讲清楚的东西，</span><span style="display:block">做成一条能直接发的视频</span></h3>
-      <p class="lead">产品介绍、知识科普和课程配套动画都能做。旁边转着的是已经发布的成片封面。</p>
+      <p class="lead">产品介绍、知识科普和课程配套动画都能做。转着的是已经发布的成片封面，点开能看一段 4K 原片。</p>
       <dl class="gets">
         <div><dt>拿到就能发的成片</dt><dd>4K，横屏和竖屏都有，带字幕和不带字幕各一版。</dd></div>
         <div><dt>封面和文案一起给</dt><dd>三种比例的封面、发布文案，还有一张交付单。</dd></div>
@@ -400,21 +428,32 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
       <div class="acts"><a class="btn pri sm" href="#contact">聊聊你的视频</a><a class="btn sm" href="demo.html">看出片演示：给素材，当场出片</a></div>
     </div>
     <div class="orbit">
-      <div class="ring2" aria-hidden="true">
-        <figure style="--i:0"><img src="img/covers/ny-1.jpg" alt=""></figure>
-        <figure style="--i:1"><img src="img/covers/sy-1.jpg" alt=""></figure>
-        <figure style="--i:2"><img src="img/covers/ny-2.jpg" alt=""></figure>
-        <figure style="--i:3"><img src="img/covers/sy-2.jpg" alt=""></figure>
-        <figure style="--i:4"><img src="img/covers/ny-3.jpg" alt=""></figure>
-        <figure style="--i:5"><img src="img/covers/sy-5.jpg" alt=""></figure>
-        <figure style="--i:6"><img src="img/covers/ny-4.jpg" alt=""></figure>
-        <figure style="--i:7"><img src="img/covers/sy-4.jpg" alt=""></figure>
-        <figure style="--i:8"><img src="img/covers/ny-5.jpg" alt=""></figure>
-        <figure style="--i:9"><img src="img/covers/sy-6.jpg" alt=""></figure>
-        <figure style="--i:10"><img src="img/covers/sy-3.jpg" alt=""></figure>
-        <figure style="--i:11"><img src="img/covers/sy-7.jpg" alt=""></figure>
+      <div class="ring2">
+        <figure style="--i:0"><button type="button" class="cv" data-clip="img/clips/ny-1.mp4" data-title="紧急维护" aria-label="播放：紧急维护"><img src="img/covers/ny-1.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:1"><button type="button" class="cv" data-clip="img/clips/sy-1.mp4" data-title="私钥是数字 4" aria-label="播放：私钥是数字 4"><img src="img/covers/sy-1.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:2"><button type="button" class="cv" data-clip="img/clips/ny-2.mp4" data-title="私钥是数字 4" aria-label="播放：私钥是数字 4"><img src="img/covers/ny-2.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:3"><button type="button" class="cv" data-clip="img/clips/sy-2.mp4" data-title="AI 管家序章" aria-label="播放：AI 管家序章"><img src="img/covers/sy-2.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:4"><button type="button" class="cv" data-clip="img/clips/ny-3.mp4" data-title="换锁" aria-label="播放：换锁"><img src="img/covers/ny-3.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:5"><button type="button" class="cv" data-clip="img/clips/sy-5.mp4" data-title="一个漏洞 1279 美元" aria-label="播放：一个漏洞 1279 美元"><img src="img/covers/sy-5.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:6"><button type="button" class="cv" data-clip="img/clips/ny-4.mp4" data-title="AI 助理为什么现在才火" aria-label="播放：AI 助理为什么现在才火"><img src="img/covers/ny-4.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:7"><button type="button" class="cv" data-clip="img/clips/sy-4.mp4" data-title="GrokBot：一人 AI 团队" aria-label="播放：GrokBot：一人 AI 团队"><img src="img/covers/sy-4.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:8"><button type="button" class="cv" data-clip="img/clips/ny-5.mp4" data-title="以后别再问" aria-label="播放：以后别再问"><img src="img/covers/ny-5.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:9"><button type="button" class="cv" data-clip="img/clips/sy-6.mp4" data-title="漏洞新闻的三个问题" aria-label="播放：漏洞新闻的三个问题"><img src="img/covers/sy-6.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:10"><button type="button" class="cv" data-clip="img/clips/sy-3.mp4" data-title="AI 管家：早报与复盘" aria-label="播放：AI 管家：早报与复盘"><img src="img/covers/sy-3.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:11"><button type="button" class="cv" data-clip="img/clips/sy-7.mp4" data-title="本地记忆：换模型不用重讲" aria-label="播放：本地记忆：换模型不用重讲"><img src="img/covers/sy-7.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:12" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/ny-1.mp4" data-title="紧急维护" aria-label="播放：紧急维护" tabindex="-1"><img src="img/covers/ny-1.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:13" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/sy-1.mp4" data-title="私钥是数字 4" aria-label="播放：私钥是数字 4" tabindex="-1"><img src="img/covers/sy-1.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:14" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/ny-2.mp4" data-title="私钥是数字 4" aria-label="播放：私钥是数字 4" tabindex="-1"><img src="img/covers/ny-2.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:15" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/sy-2.mp4" data-title="AI 管家序章" aria-label="播放：AI 管家序章" tabindex="-1"><img src="img/covers/sy-2.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:16" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/ny-3.mp4" data-title="换锁" aria-label="播放：换锁" tabindex="-1"><img src="img/covers/ny-3.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:17" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/sy-5.mp4" data-title="一个漏洞 1279 美元" aria-label="播放：一个漏洞 1279 美元" tabindex="-1"><img src="img/covers/sy-5.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:18" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/ny-4.mp4" data-title="AI 助理为什么现在才火" aria-label="播放：AI 助理为什么现在才火" tabindex="-1"><img src="img/covers/ny-4.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:19" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/sy-4.mp4" data-title="GrokBot：一人 AI 团队" aria-label="播放：GrokBot：一人 AI 团队" tabindex="-1"><img src="img/covers/sy-4.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:20" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/ny-5.mp4" data-title="以后别再问" aria-label="播放：以后别再问" tabindex="-1"><img src="img/covers/ny-5.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:21" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/sy-6.mp4" data-title="漏洞新闻的三个问题" aria-label="播放：漏洞新闻的三个问题" tabindex="-1"><img src="img/covers/sy-6.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:22" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/sy-3.mp4" data-title="AI 管家：早报与复盘" aria-label="播放：AI 管家：早报与复盘" tabindex="-1"><img src="img/covers/sy-3.jpg" alt="" loading="lazy"></button></figure>
+        <figure style="--i:23" aria-hidden="true"><button type="button" class="cv" data-clip="img/clips/sy-7.mp4" data-title="本地记忆：换模型不用重讲" aria-label="播放：本地记忆：换模型不用重讲" tabindex="-1"><img src="img/covers/sy-7.jpg" alt="" loading="lazy"></button></figure>
       </div>
-      <div class="reel"><video id="reel" src="img/vd-007.mp4" poster="img/vd-007.jpg" autoplay muted loop playsinline preload="metadata" aria-label="夜猫子实验室第 7 期《以后别再问》开头 35 秒"></video><button type="button" class="snd" id="snd" aria-pressed="false">开声音</button></div>
     </div>
   </div>
   </article>
@@ -507,6 +546,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
   <div class="horizon" aria-hidden="true"></div>
 </section>
 
+<dialog id="clip-dlg" class="clip-dlg" aria-label="视频节选"><button type="button" class="x" aria-label="关闭">×</button><video controls playsinline preload="none"></video><p class="cap"></p></dialog>
 <dialog id="dl-dlg" class="dl-dlg" aria-label="download"></dialog>
 
 <footer><div class="wrap"><span>Cam Zhou，2026 年 11 月</span><span>截图中的数据均为演示数据</span></div></footer>
@@ -578,7 +618,6 @@ document.querySelectorAll('[data-gal]').forEach(function(g){
     });
   });
 });
-(function(){var v=document.getElementById('reel'),b=document.getElementById('snd');b.addEventListener('click',function(){v.muted=!v.muted;if(v.paused)v.play();b.textContent=v.muted?'开声音':'关声音';b.setAttribute('aria-pressed',String(!v.muted))})})();
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var st=document.querySelector('.stage'),d=st&&st.querySelector('.desk');
@@ -593,5 +632,10 @@ document.querySelectorAll('[data-gal]').forEach(function(g){
     c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
   });
 })();
+
+(function(){var d=document.getElementById('clip-dlg');if(!d)return;var v=d.querySelector('video'),c=d.querySelector('.cap');
+document.querySelectorAll('.orbit .cv').forEach(function(b){b.addEventListener('click',function(){v.src=b.dataset.clip;c.textContent=b.dataset.title+'｜4K 原片节选';d.showModal();v.play().catch(function(){})})});
+d.addEventListener('click',function(e){if(e.target===d)d.close()});d.querySelector('.x').addEventListener('click',function(){d.close()});
+d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load()})})();
 </script>
 </html>
