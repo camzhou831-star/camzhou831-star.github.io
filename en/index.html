@@ -275,7 +275,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .dl-dlg code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#ffffff10;padding:1px 6px;border-radius:4px}
 .dl-dlg .dl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
 html[lang="en"] h1{font-size:clamp(30px,3.7vw,50px);line-height:1.12}
-html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
+html[lang="en"] .case h3{font-size:clamp(24px,2.2vw,32px)}
 @media (max-width:960px){
   .row{grid-template-columns:minmax(0,1fr)}
   .row .kind,.row h3,.row>p:not(.kind),.row .side{grid-column:1;grid-row:auto}
@@ -335,6 +335,11 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
   .proof b .n{font-size:34px}
   .orbit{--R:340px;--w:112px;height:250px;perspective:420px}
 }
+/* 1130 低优先级 */
+.proof ul{background:#0a110e}
+.screen img[src*="/lt-"],.screen img[src^="lt-"],.screen img[src*="img/lt-"],.screen img[src*="img/jz-"],.track img[src*="img/lt-"],.track img[src*="img/jz-"],.pc .shot img[src*="img/lt-"]{filter:brightness(.9) saturate(.96)}
+.halo[style*="--ar:16/9"] .screen,.halo[style*="--ar:12/7"] .screen{box-shadow:0 50px 100px -40px #000,0 0 0 1px #ffffff26,0 0 0 6px #ffffff08}
+@media (hover:none){.marquee{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.marquee::-webkit-scrollbar{display:none}}
 </style>
 <nav class="top"><div class="wrap bar">
   <a class="brand" href="#top">Cam Zhou</a>
@@ -444,7 +449,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
   <article class="case" id="turtle"><div class="grid">
     <div class="txt">
       <p class="kind">Case: Farm Management System, web admin plus WeChat Mini Program</p>
-      <h3><span style="display:block">From spreadsheets and manual reconciliation</span><span style="display:block">to a system people use every day</span></h3>
+      <h3><span>From spreadsheets and manual reconciliation</span> <span>to a system people use every day</span></h3>
       <p class="lead">Built for a farm business. Everything used to live in a dozen online spreadsheets reconciled by hand, so the numbers never added up and nothing could be traced. Now staff record on their phones on site, and the owner reads the numbers in the admin system.</p>
       <dl class="gets">
         <div><dt>Built around your process</dt><dd>Approvals, inventory, finance and dashboards. When the owner raises a requirement, I build it in.</dd></div>
@@ -471,7 +476,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
   <article class="case wide" id="video"><div class="grid">
     <div class="txt">
       <p class="kind">Explainer videos</p>
-      <h3><span style="display:block">What you want to explain,</span><span style="display:block">as a video ready to publish</span></h3>
+      <h3><span>What you want to explain,</span> <span>as a video ready to publish</span></h3>
       <p class="lead">Product introductions, explainers and course animations. The rotating covers are from published videos. Click one to watch a 4K excerpt.</p>
       <dl class="gets">
         <div><dt>Ready-to-publish videos</dt><dd>4K in landscape and portrait, each with and without subtitles.</dd></div>
@@ -510,7 +515,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
   <article class="case" id="toolkit"><div class="grid">
     <div class="txt">
       <p class="kind">Case: Lecture Workbench, AI tool, open source</p>
-      <h3><span style="display:block">Long videos and meeting recordings,</span><span style="display:block">turned into notes that jump back to the source</span></h3>
+      <h3><span>Long videos and meeting recordings,</span> <span>turned into notes that jump back to the source</span></h3>
       <p class="lead">Paste a link and get a summary that jumps back to the exact second. It works for lectures, meetings and short-video script breakdowns. I can build AI tools like this around your own work too.</p>
       <dl class="gets">
         <div><dt>Every timestamp is checked</dt><dd>After the summary is written, each timestamp is checked. Click one to jump to that second in the video.</dd></div>
@@ -537,7 +542,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
   <article class="case flip" id="jizhang"><div class="grid">
     <div class="txt">
       <p class="kind">Case: Jizhang, desktop bookkeeping app, open source</p>
-      <h3><span style="display:block">Bookkeeping for small companies,</span><span style="display:block">no internet required</span></h3>
+      <h3><span>Bookkeeping for small companies,</span> <span>no internet required</span></h3>
       <p class="lead">Offline bookkeeping software for small businesses and bookkeepers. Install it and start.</p>
       <dl class="gets">
         <div><dt>Enter vouchers, get the reports</dt><dd>Trial balance, general ledger, subsidiary ledgers and the three financial statements are generated automatically.</dd></div>
