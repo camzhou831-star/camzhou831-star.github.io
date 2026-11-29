@@ -17,7 +17,8 @@
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Cam Zhou Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"></noscript>
 <style>
 :root{
   color-scheme:dark;
@@ -281,6 +282,59 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
   .contact{grid-template-columns:minmax(0,1fr);padding:28px 22px}
   .qr{justify-self:start}
 }
+
+/* 1130 评审修改 */
+.case{padding-block:80px}
+.sec{padding-block:96px 32px}
+.end{padding-block:110px 130px}
+.hero{padding-block:80px 128px}
+[id]{scroll-margin-top:84px}
+.screen img{aspect-ratio:var(--ar,16/10)}
+.proof b{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;font-size:16px;font-weight:600;line-height:1.3;min-height:48px}
+.proof b .n{font-family:"Archivo",sans-serif;font-variant-numeric:tabular-nums lining-nums;font-size:42px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.proof .live b{font-size:20px;align-items:center}
+.proof span{margin-top:8px}
+.proof b .n{display:inline;margin-top:0}
+.dl-links{margin-top:14px;font-size:14px;color:var(--dim)}
+.dl-links a{color:var(--soft);text-underline-offset:3px}
+.dl-links a:hover{color:var(--ink)}
+.dl-links a.rec-os{color:var(--glow);font-weight:600}
+.dl-links .sep{margin:0 6px;opacity:.5}
+.case .grid{align-items:start}
+.case .halo{margin-top:8px}
+.orbit{height:520px}
+.orbit-nav{display:flex;justify-content:center;gap:12px;margin-top:4px}
+.orbit-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2b;background:#ffffff08;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.orbit-nav button:hover{border-color:#ffffff66;background:#ffffff12}
+@media (max-width:960px){
+  [id]{scroll-margin-top:124px}
+  .bar{flex-wrap:wrap;height:auto;padding-top:12px;column-gap:20px}
+  .bar .brand,.bar .lang{height:44px;display:inline-flex;align-items:center}
+  .links{display:flex;order:3;flex-basis:100%;margin:0 calc(-1*max(24px,env(safe-area-inset-left,0px)));padding:6px max(24px,env(safe-area-inset-left,0px)) 10px;overflow-x:auto;white-space:nowrap;gap:22px;font-size:14px;scrollbar-width:none}
+  .links::-webkit-scrollbar{display:none}
+  .links{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  .case:not(.wide) .grid{gap:0}
+  .case:not(.wide) .txt{display:contents}
+  .case:not(.wide) .kind{order:1}
+  .case:not(.wide) h3{order:2}
+  .case:not(.wide) .lead{order:3}
+  .case:not(.wide) .halo{order:4;margin-top:28px}
+  .case:not(.wide) .gets{order:5}
+  .case:not(.wide) .facts{order:6}
+  .case:not(.wide) .acts{order:7}
+  .case:not(.wide) .dl-links{order:8}
+  .case:not(.wide) .txt>.note{order:9}
+  .case.wide .gets{margin-top:24px}
+  .orbit{height:440px}
+}
+@media (max-width:600px){
+  .proof ul{grid-template-columns:minmax(0,1fr)}
+  .proof li{border-left:0;border-top:1px solid var(--line2);padding:16px 18px}
+  .proof li:first-child{border-top:0}
+  .proof b{min-height:0}
+  .proof b .n{font-size:34px}
+  .orbit{--R:340px;--w:112px;height:250px;perspective:420px}
+}
 </style>
 <nav class="top"><div class="wrap bar">
   <a class="brand" href="#top">Cam Zhou</a>
@@ -306,9 +360,9 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
 <section class="wrap proof" aria-label="Track record">
   <ul>
     <li class="live"><b>Live and used daily</b><span>A farm runs its approvals, inventory and finance on the management system I built</span></li>
-    <li><b>51-page mini program</b><span>Plus 7 business dashboards and 87 backend APIs</span></li>
-    <li><b>About 20 explainer videos</b><span>Used by 3 accounts, 4K in landscape and portrait</span></li>
-    <li><b>2 open-source apps</b><span>Lecture Workbench and Jizhang, with the code on GitHub</span></li>
+    <li><b><span class="n">51</span>-page mini program</b><span>Plus 7 business dashboards, used by the farm every day</span></li>
+    <li><b>About <span class="n">20</span> explainer videos</b><span>Used by 3 accounts, 4K in landscape and portrait</span></li>
+    <li><b><span class="n">2</span> open-source apps</b><span>Lecture Workbench and Jizhang, with the code on GitHub</span></li>
   </ul>
 </section>
 
@@ -397,7 +451,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
         <div><dt>Record on the phone, read on the desktop</dt><dd>The admin system and the mini program share one database, so what is recorded on site shows up on the owner's dashboards.</dd></div>
         <div><dt>I keep maintaining it after launch</dt><dd>Beyond requirements, development and deployment, I also run operations and ship updates.</dd></div>
       </dl>
-      <ul class="facts"><li class="live">Live, used by the farm every day</li><li>51-page mini program</li><li>7 dashboards</li><li>87 backend APIs</li></ul>
+      <ul class="facts"><li class="live">Live, used by the farm every day</li><li>87 backend APIs</li></ul>
       <div class="acts"><a class="btn pri sm" href="#contact">Talk about your system</a></div>
       <p class="note">Source code is private. Screenshots come from a de-branded demo mode with generated data. The live system runs in Chinese for the client; labels are shown in English here.</p>
     </div>
@@ -424,7 +478,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
         <div><dt>Covers and copy included</dt><dd>Covers in three aspect ratios, a post caption and a delivery sheet.</dd></div>
         <div><dt>Checked before delivery</dt><dd>Music and sound effects are synthesised, with no licensed assets. Before delivery, loudness and subtitle placement are checked, and the voiceover is matched to the script word by word.</dd></div>
       </dl>
-      <ul class="facts"><li class="live">Used by 3 accounts</li><li>About 20 videos so far</li><li>About 5 hours per video</li></ul>
+      <ul class="facts"><li class="live">Used by 3 accounts</li><li>About 20 videos so far</li><li>About 5 hours of production per video</li></ul>
       <div class="acts"><a class="btn pri sm" href="#contact">Talk about your video</a></div>
     </div>
     <div class="orbit">
@@ -449,6 +503,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
         <figure style="--i:17"><button type="button" class="cv" data-clip="../img/clips/sy-7.mp4" data-title="Local memory: switch models without starting over" aria-label="Play: Local memory: switch models without starting over"><img src="../img/covers/sy-7.jpg" alt=""></button></figure>
       </div>
     </div>
+    <div class="orbit-nav" role="group" aria-label="Browse video covers"><button type="button" data-d="-1" aria-label="Previous">‹</button><button type="button" data-d="1" aria-label="Next">›</button></div>
   </div>
   </article>
 
@@ -462,10 +517,12 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
         <div><dt>No API key needed</dt><dd>Runs on the Claude Code, Codex or DeepSeek account you already have, or on an API.</dd></div>
         <div><dt>Dialects and slides too</dt><dd>Lectures in dialects such as Sichuanese or Cantonese can go through Alibaba Cloud Bailian for recognition, and slides alone (PDF or PPT) are enough for revision notes.</dd></div>
       </dl>
-      <ul class="facts"><li>Open source</li><li>Mac and Windows</li><li>Chinese and English</li><li>64 tests</li></ul>
-      <div class="acts"><a class="btn pri sm" href="#contact">Talk about your AI tool</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit">View code on GitHub</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-mac.zip" data-dl="mac">Download for Mac</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-windows.zip" data-dl="win">Download for Windows</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/blob/main/docs/guide/Guide.en.pdf">Illustrated guide</a><span class="note">Screenshots use public videos: MIT OpenCourseWare and 3Blue1Brown lectures, a public Bilibili short and GitLab's public team meetings. Meeting templates adapted from the open-source Meetily.</span></div>
+      <ul class="facts"><li>Open source</li><li>Mac and Windows</li><li>Chinese and English</li></ul>
+      <div class="acts"><a class="btn pri sm" href="#contact">Talk about your AI tool</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit">View code on GitHub</a></div>
+      <p class="dl-links">Download: <a href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-mac.zip" data-dl="mac">Download for Mac</a><span class="sep">·</span><a href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-windows.zip" data-dl="win">Download for Windows</a><span class="sep">·</span><a href="https://github.com/camzhou831-star/lecture-summary-toolkit/blob/main/docs/guide/Guide.en.pdf">Illustrated guide</a></p>
+      <p class="note">Screenshots use public videos: MIT OpenCourseWare and 3Blue1Brown lectures, a public Bilibili short and GitLab's public team meetings. Meeting templates adapted from the open-source Meetily. The code has 64 tests.</p>
     </div>
-    <div class="halo" data-gal>
+    <div class="halo" data-gal style="--ar:16/9">
       <div class="screen"><img src="../img/lt-summary-en.jpg" alt="Summary page"></div>
       <div class="tabs">
         <button aria-pressed="true" data-src="../img/lt-summary-en.jpg" data-c="Summary: progress and timing for each step, a timestamped summary, and chapters that jump back into the video">Summary</button>
@@ -488,9 +545,11 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
         <div><dt>Your data stays on your computer</dt><dd>It needs no internet and no database server. Each set of books is one file, so copying it is the backup.</dd></div>
       </dl>
       <ul class="facts"><li>Windows installer</li><li>66 preset accounts</li><li>MIT licence</li></ul>
-      <div class="acts"><a class="btn pri sm" href="#contact">Talk about the software you need</a><a class="btn sm" href="https://github.com/camzhou831-star/jizhang">View code on GitHub</a><a class="btn sm" href="https://github.com/camzhou831-star/jizhang/releases/latest">Download for Windows</a><span class="note">The company in the screenshots is a fictional demo set of books. The app runs in Chinese; labels are shown in English here.</span></div>
+      <div class="acts"><a class="btn pri sm" href="#contact">Talk about the software you need</a><a class="btn sm" href="https://github.com/camzhou831-star/jizhang">View code on GitHub</a></div>
+      <p class="dl-links">Download: <a href="https://github.com/camzhou831-star/jizhang/releases/latest">Download for Windows</a></p>
+      <p class="note">The company in the screenshots is a fictional demo set of books. The app runs in Chinese; labels are shown in English here.</p>
     </div>
-    <div class="halo" data-gal>
+    <div class="halo" data-gal style="--ar:12/7">
       <div class="screen"><img src="../img/jz-dashboard-en.jpg" alt="Dashboard"></div>
       <div class="tabs">
         <button aria-pressed="true" data-src="../img/jz-dashboard-en.jpg" data-c="Dashboard: cash, income and net profit for the year, recent vouchers">Dashboard</button>
@@ -635,12 +694,19 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});d.querySelect
 d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load()})})();
 
 (function(){var o=document.querySelector('.orbit'),g=o&&o.querySelector('.ring2');if(!g)return;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-g.style.animation='none';var R=760,deg=0,last=0,on=true,hold=false;
-function rd(){R=parseFloat(getComputedStyle(o).getPropertyValue('--R'))||760}rd();addEventListener('resize',rd);
-o.addEventListener('focusin',function(){hold=true});o.addEventListener('focusout',function(){hold=false});
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+g.style.animation='none';var R=760,deg=0,last=0,on=true,hold=false,tgt=null;
+function rd(){R=parseFloat(getComputedStyle(o).getPropertyValue('--R'))||760}rd();addEventListener('resize',function(){rd();draw()});
+function draw(){g.style.transform='translateZ('+R+'px) rotateY('+deg.toFixed(3)+'deg)'}
+function go(d){if(rm){deg=d;tgt=null;draw()}else{tgt=d}}
+function near(a){var d=((a-deg)%360+540)%360-180;return deg+d}
+o.querySelectorAll('.cv').forEach(function(b){var i=parseInt(b.parentNode.style.getPropertyValue('--i'))||0;
+  b.addEventListener('focus',function(){hold=true;go(near(-i*20));requestAnimationFrame(function(){o.scrollIntoView({block:'nearest'})})});
+  b.addEventListener('blur',function(){hold=false})});
+var nav=document.querySelector('.orbit-nav');if(nav){nav.querySelector('[data-d="-1"]').addEventListener('click',function(){go(Math.round(((tgt!=null?tgt:deg)+20)/20)*20)});
+  nav.querySelector('[data-d="1"]').addEventListener('click',function(){go(Math.round(((tgt!=null?tgt:deg)-20)/20)*20)})}
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(o)}
-function f(t){if(last&&on&&!hold){deg=(deg+(t-last)*360/70000)%360}last=t;
-g.style.transform='translateZ('+R+'px) rotateY('+deg.toFixed(3)+'deg)';requestAnimationFrame(f)}requestAnimationFrame(f)})();
+draw();if(rm)return;
+function f(t){if(last&&on){if(tgt!=null){var d=tgt-deg;deg+=d*Math.min(1,(t-last)/120);if(Math.abs(d)<.05){deg=tgt;tgt=null}}else if(!hold){deg=(deg+(t-last)*360/70000)%360}}last=t;draw();requestAnimationFrame(f)}requestAnimationFrame(f)})();
 </script>
 </html>

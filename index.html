@@ -17,7 +17,8 @@
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Cam Zhou 作品集</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"></noscript>
 <style>
 :root{
   color-scheme:dark;
@@ -281,6 +282,59 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
   .contact{grid-template-columns:minmax(0,1fr);padding:28px 22px}
   .qr{justify-self:start}
 }
+
+/* 1130 评审修改 */
+.case{padding-block:80px}
+.sec{padding-block:96px 32px}
+.end{padding-block:110px 130px}
+.hero{padding-block:80px 128px}
+[id]{scroll-margin-top:84px}
+.screen img{aspect-ratio:var(--ar,16/10)}
+.proof b{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;font-size:16px;font-weight:600;line-height:1.3;min-height:48px}
+.proof b .n{font-family:"Archivo",sans-serif;font-variant-numeric:tabular-nums lining-nums;font-size:42px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.proof .live b{font-size:20px;align-items:center}
+.proof span{margin-top:8px}
+.proof b .n{display:inline;margin-top:0}
+.dl-links{margin-top:14px;font-size:14px;color:var(--dim)}
+.dl-links a{color:var(--soft);text-underline-offset:3px}
+.dl-links a:hover{color:var(--ink)}
+.dl-links a.rec-os{color:var(--glow);font-weight:600}
+.dl-links .sep{margin:0 6px;opacity:.5}
+.case .grid{align-items:start}
+.case .halo{margin-top:8px}
+.orbit{height:520px}
+.orbit-nav{display:flex;justify-content:center;gap:12px;margin-top:4px}
+.orbit-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2b;background:#ffffff08;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.orbit-nav button:hover{border-color:#ffffff66;background:#ffffff12}
+@media (max-width:960px){
+  [id]{scroll-margin-top:124px}
+  .bar{flex-wrap:wrap;height:auto;padding-top:12px;column-gap:20px}
+  .bar .brand,.bar .lang{height:44px;display:inline-flex;align-items:center}
+  .links{display:flex;order:3;flex-basis:100%;margin:0 calc(-1*max(24px,env(safe-area-inset-left,0px)));padding:6px max(24px,env(safe-area-inset-left,0px)) 10px;overflow-x:auto;white-space:nowrap;gap:22px;font-size:14px;scrollbar-width:none}
+  .links::-webkit-scrollbar{display:none}
+  .links{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  .case:not(.wide) .grid{gap:0}
+  .case:not(.wide) .txt{display:contents}
+  .case:not(.wide) .kind{order:1}
+  .case:not(.wide) h3{order:2}
+  .case:not(.wide) .lead{order:3}
+  .case:not(.wide) .halo{order:4;margin-top:28px}
+  .case:not(.wide) .gets{order:5}
+  .case:not(.wide) .facts{order:6}
+  .case:not(.wide) .acts{order:7}
+  .case:not(.wide) .dl-links{order:8}
+  .case:not(.wide) .txt>.note{order:9}
+  .case.wide .gets{margin-top:24px}
+  .orbit{height:440px}
+}
+@media (max-width:600px){
+  .proof ul{grid-template-columns:minmax(0,1fr)}
+  .proof li{border-left:0;border-top:1px solid var(--line2);padding:16px 18px}
+  .proof li:first-child{border-top:0}
+  .proof b{min-height:0}
+  .proof b .n{font-size:34px}
+  .orbit{--R:340px;--w:112px;height:250px;perspective:420px}
+}
 </style>
 <nav class="top"><div class="wrap bar">
   <a class="brand" href="#top">Cam Zhou</a>
@@ -306,9 +360,9 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
 <section class="wrap proof" aria-label="做过什么">
   <ul>
     <li class="live"><b>已上线，每天在用</b><span>龟场管理系统，一家养殖场的审批、进销存和财务都在上面</span></li>
-    <li><b>51 页小程序</b><span>加 7 个经营看板、87 个后端接口</span></li>
-    <li><b>约 20 条讲解视频</b><span>3 个账号在用，横屏和竖屏 4K</span></li>
-    <li><b>2 个开源软件</b><span>课程总结工作台和简账，代码都在 GitHub 上</span></li>
+    <li><b><span class="n">51</span>页小程序</b><span>还有 7 个经营看板，龟场每天在用</span></li>
+    <li><b>约<span class="n">20</span>条讲解视频</b><span>3 个账号在用，横屏和竖屏 4K</span></li>
+    <li><b><span class="n">2</span>个开源软件</b><span>课程总结工作台和简账，代码都在 GitHub 上</span></li>
   </ul>
 </section>
 
@@ -397,7 +451,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
         <div><dt>手机录，电脑看</dt><dd>后台和小程序共用一套数据，现场录完，老板在后台看板上就能看到。</dd></div>
         <div><dt>上线以后也是我在维护</dt><dd>需求梳理、开发和部署之外，上线后的运维和迭代也是我在做。</dd></div>
       </dl>
-      <ul class="facts"><li class="live">已上线，养殖场每天在用</li><li>小程序 51 页</li><li>7 个经营看板</li><li>87 个后端接口</li></ul>
+      <ul class="facts"><li class="live">已上线，养殖场每天在用</li><li>87 个后端接口</li></ul>
       <div class="acts"><a class="btn pri sm" href="#contact">聊聊你的系统</a></div>
       <p class="note">源码不公开。截图来自去品牌的展示模式，数据是程序生成的演示数据。</p>
     </div>
@@ -424,7 +478,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
         <div><dt>封面和文案一起给</dt><dd>三种比例的封面、发布文案，还有一张交付单。</dd></div>
         <div><dt>交付前逐项检查</dt><dd>配乐和音效是自己合成的，不用有版权的素材。交付前会检查响度和字幕位置，口播和稿子逐字核对。</dd></div>
       </dl>
-      <ul class="facts"><li class="live">3 个账号在用</li><li>已出约 20 条成片</li><li>单期约 5 小时</li></ul>
+      <ul class="facts"><li class="live">3 个账号在用</li><li>已出约 20 条成片</li><li>每期制作约 5 小时</li></ul>
       <div class="acts"><a class="btn pri sm" href="#contact">聊聊你的视频</a><a class="btn sm" href="demo.html">看出片演示：给素材，当场出片</a></div>
     </div>
     <div class="orbit">
@@ -449,6 +503,7 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
         <figure style="--i:17"><button type="button" class="cv" data-clip="img/clips/sy-7.mp4" data-title="本地记忆：换模型不用重讲" aria-label="播放：本地记忆：换模型不用重讲"><img src="img/covers/sy-7.jpg" alt=""></button></figure>
       </div>
     </div>
+    <div class="orbit-nav" role="group" aria-label="切换视频封面"><button type="button" data-d="-1" aria-label="上一个">‹</button><button type="button" data-d="1" aria-label="下一个">›</button></div>
   </div>
   </article>
 
@@ -462,10 +517,12 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
         <div><dt>不用 API Key</dt><dd>用你已经登录的 Claude Code、Codex 或 DeepSeek 就能跑，也可以接 API。</dd></div>
         <div><dt>方言和课件也能处理</dt><dd>四川话、粤语这类方言录播可以换阿里云百炼识别；只有课件 PDF 或 PPT 也能出复习笔记。</dd></div>
       </dl>
-      <ul class="facts"><li>开源</li><li>Mac 和 Windows</li><li>中英双语</li><li>64 个测试</li></ul>
-      <div class="acts"><a class="btn pri sm" href="#contact">聊聊你的 AI 工具</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit">在 GitHub 上看代码</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-zh-mac.zip" data-dl="mac">下载 Mac 版</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-zh-windows.zip" data-dl="win">下载 Windows 版</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit/blob/main/docs/guide/使用说明.zh.pdf">图文说明书</a><span class="note">截图里的内容来自公开视频：MIT OpenCourseWare、3Blue1Brown 的课，B 站公开短视频，GitLab 公开的团队周会。会议模板改编自开源项目 Meetily。</span></div>
+      <ul class="facts"><li>开源</li><li>Mac 和 Windows</li><li>中英双语</li></ul>
+      <div class="acts"><a class="btn pri sm" href="#contact">聊聊你的 AI 工具</a><a class="btn sm" href="https://github.com/camzhou831-star/lecture-summary-toolkit">在 GitHub 上看代码</a></div>
+      <p class="dl-links">下载：<a href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-zh-mac.zip" data-dl="mac">下载 Mac 版</a><span class="sep">·</span><a href="https://github.com/camzhou831-star/lecture-summary-toolkit/releases/latest/download/lecture-workbench-zh-windows.zip" data-dl="win">下载 Windows 版</a><span class="sep">·</span><a href="https://github.com/camzhou831-star/lecture-summary-toolkit/blob/main/docs/guide/使用说明.zh.pdf">图文说明书</a></p>
+      <p class="note">截图里的内容来自公开视频：MIT OpenCourseWare、3Blue1Brown 的课，B 站公开短视频，GitLab 公开的团队周会。会议模板改编自开源项目 Meetily。 代码带 64 个测试。</p>
     </div>
-    <div class="halo" data-gal>
+    <div class="halo" data-gal style="--ar:16/9">
       <div class="screen"><img src="img/lt-summary.jpg" alt="总结页"></div>
       <div class="tabs">
         <button aria-pressed="true" data-src="img/lt-summary.jpg" data-c="总结页：每一步的进度和用时、带时间戳的总结、右侧章节一点就跳回原视频那一秒">总结页</button>
@@ -488,9 +545,11 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
         <div><dt>数据存在你自己的电脑上</dt><dd>不联网，也不用装数据库。每个账套是一个文件，拷走就是备份。</dd></div>
       </dl>
       <ul class="facts"><li>Windows 安装包</li><li>预置 66 个会计科目</li><li>MIT 开源</li></ul>
-      <div class="acts"><a class="btn pri sm" href="#contact">聊聊你想要的软件</a><a class="btn sm" href="https://github.com/camzhou831-star/jizhang">在 GitHub 上看代码</a><a class="btn sm" href="https://github.com/camzhou831-star/jizhang/releases/latest">下载 Windows 版</a><span class="note">截图里的"示范商贸有限公司"是虚构的演示账套。</span></div>
+      <div class="acts"><a class="btn pri sm" href="#contact">聊聊你想要的软件</a><a class="btn sm" href="https://github.com/camzhou831-star/jizhang">在 GitHub 上看代码</a></div>
+      <p class="dl-links">下载：<a href="https://github.com/camzhou831-star/jizhang/releases/latest">下载 Windows 版</a></p>
+      <p class="note">截图里的"示范商贸有限公司"是虚构的演示账套。</p>
     </div>
-    <div class="halo" data-gal>
+    <div class="halo" data-gal style="--ar:12/7">
       <div class="screen"><img src="img/jz-dashboard.jpg" alt="工作台"></div>
       <div class="tabs">
         <button aria-pressed="true" data-src="img/jz-dashboard.jpg" data-c="工作台：货币资金、本年收入和净利润、最近凭证">工作台</button>
@@ -633,12 +692,19 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});d.querySelect
 d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load()})})();
 
 (function(){var o=document.querySelector('.orbit'),g=o&&o.querySelector('.ring2');if(!g)return;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-g.style.animation='none';var R=760,deg=0,last=0,on=true,hold=false;
-function rd(){R=parseFloat(getComputedStyle(o).getPropertyValue('--R'))||760}rd();addEventListener('resize',rd);
-o.addEventListener('focusin',function(){hold=true});o.addEventListener('focusout',function(){hold=false});
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+g.style.animation='none';var R=760,deg=0,last=0,on=true,hold=false,tgt=null;
+function rd(){R=parseFloat(getComputedStyle(o).getPropertyValue('--R'))||760}rd();addEventListener('resize',function(){rd();draw()});
+function draw(){g.style.transform='translateZ('+R+'px) rotateY('+deg.toFixed(3)+'deg)'}
+function go(d){if(rm){deg=d;tgt=null;draw()}else{tgt=d}}
+function near(a){var d=((a-deg)%360+540)%360-180;return deg+d}
+o.querySelectorAll('.cv').forEach(function(b){var i=parseInt(b.parentNode.style.getPropertyValue('--i'))||0;
+  b.addEventListener('focus',function(){hold=true;go(near(-i*20));requestAnimationFrame(function(){o.scrollIntoView({block:'nearest'})})});
+  b.addEventListener('blur',function(){hold=false})});
+var nav=document.querySelector('.orbit-nav');if(nav){nav.querySelector('[data-d="-1"]').addEventListener('click',function(){go(Math.round(((tgt!=null?tgt:deg)+20)/20)*20)});
+  nav.querySelector('[data-d="1"]').addEventListener('click',function(){go(Math.round(((tgt!=null?tgt:deg)-20)/20)*20)})}
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(o)}
-function f(t){if(last&&on&&!hold){deg=(deg+(t-last)*360/70000)%360}last=t;
-g.style.transform='translateZ('+R+'px) rotateY('+deg.toFixed(3)+'deg)';requestAnimationFrame(f)}requestAnimationFrame(f)})();
+draw();if(rm)return;
+function f(t){if(last&&on){if(tgt!=null){var d=tgt-deg;deg+=d*Math.min(1,(t-last)/120);if(Math.abs(d)<.05){deg=tgt;tgt=null}}else if(!hold){deg=(deg+(t-last)*360/70000)%360}}last=t;draw();requestAnimationFrame(f)}requestAnimationFrame(f)})();
 </script>
 </html>
