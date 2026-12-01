@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cam Zhou 出片演示</title>
-<meta name="description" content="给一段音频、文案和素材，按固定流程做出一条 4K 讲解视频。演示素材均为虚构。">
+<meta name="description" content="给一段音频、文案和素材，按固定流程做出一条 4K 讲解视频。演示一是我自己的开源工具，界面是真的，口播用合成音色。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0c;--solid:#131314;--solid2:#1a1a1c;--line:#ffffff1a;--line2:#ffffff0f;--ink:#efe9dc;--soft:#cfc9bc;--muted:#99958b;--dim:#6b6860;--accent:#e9b24a;--accent-ink:#1b1303;--ok:#7fd3a4;
@@ -61,7 +61,7 @@ td.k{color:var(--muted);white-space:nowrap}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="./">Cam Zhou<i>.</i></a>
-    <span class="note">演示里的口播、文案、素材都是虚构的</span>
+    <span class="note">演示一的产品和界面是真的，口播是合成音色</span>
   </div>
 
   <h1>给我素材，<em>当场出片</em></h1>
@@ -72,32 +72,40 @@ td.k{color:var(--muted);white-space:nowrap}
     <p class="sub">先出一版合格的初稿，再按我做号的标准一镜一镜打磨，最后出 4K。时间主要花在打磨上。</p>
     <div class="flow">
       <div class="st"><span class="n">1</span><b>收素材</b><span class="t">2 分钟</span><p>音频、文案、品牌色、要强调的词、图片或视频</p></div>
-      <div class="st"><span class="n">2</span><b>出初稿</b><span class="t">约 40 秒</span><p>转写对时间、切分镜、配乐、渲染、自检，一条命令跑完</p></div>
+      <div class="st"><span class="n">2</span><b>出初稿</b><span class="t">约 2 分钟</span><p>转写对时间、切分镜、配乐、渲染、自检，一条命令跑完</p></div>
       <div class="st"><span class="n">3</span><b>打磨</b><span class="t">20–40 分钟</span><p>逐镜调整镜头和大字，重点镜头单独精修</p></div>
-      <div class="st"><span class="n">4</span><b>出 4K 定稿</b><span class="t">约 2 分钟</span><p>成片、封面、字幕文件、交付单</p></div>
+      <div class="st"><span class="n">4</span><b>出 4K 定稿</b><span class="t">约 5 分钟</span><p>成片、封面、字幕文件、交付单</p></div>
     </div>
   </section>
 
   <section>
-    <h2>演示一：模拟甲方给的素材</h2>
-    <p class="sub">一个虚构的「示例安全课堂」，要给员工做一条一分钟以内的密码安全科普。</p>
+    <h2>演示一：给一个真实产品做介绍片</h2>
+    <p class="sub">产品是我自己的开源工具<a href="https://github.com/camzhou831-star/lecture-summary-toolkit">「课程总结工作台」</a>。按甲方给素材的流程走一遍：一段口播、一份文案、几张真实界面截图，做一条 50 秒左右的竖版产品介绍。</p>
     <div class="case">
-      <video src="img/demo-client.mp4" poster="img/demo-client.jpg" controls playsinline preload="metadata"></video>
+      <video src="img/demo-client-v2.mp4" poster="img/demo-client-v2.jpg" controls playsinline preload="metadata"></video>
       <div class="cols">
         <div class="box inputs"><h3>甲方给的</h3>
-          <dl class="kv"><dt>口播</dt><dd>33 秒录音</dd><dt>文案</dt><dd>7 句，和录音一致</dd><dt>品牌色</dt><dd>橙色</dd><dt>要强调的词</dt><dd>同一个密码、撞库、密码管理器、两步验证</dd></dl>
-          <img src="img/demo-inputs.jpg" alt="甲方给的 7 张物件图：锁、钥匙、浏览器窗口、电脑等" loading="lazy">
-          <p class="quote">「给员工看的安全小科普，一分钟以内，语气轻松，不要吓人。」</p>
+          <dl class="kv"><dt>口播</dt><dd>49.6 秒，合成音色</dd><dt>文案</dt><dd>9 句，和口播一致</dd><dt>品牌色</dt><dd>工作台界面的绿色</dd><dt>要强调的词</dt><dd>贴一个链接、时间戳、跳回、逐条核对、API Key、安装包、GitHub</dd><dt>素材</dt><dd>7 张真实截图：工作台界面和 GitHub 页面</dd></dl>
+          <img src="img/demo-inputs-v2.jpg" alt="甲方给的截图：工作台首页、带时间戳的总结、章节跳转、核对步骤、AI 接入检查、GitHub 下载页" loading="lazy">
+          <p class="quote">「给学生看，45 到 60 秒。说人话，不吹，只说它真有的功能。」</p>
         </div>
         <div class="box"><h3>交付前自动检查</h3>
           <table>
             <tr><td class="k">字幕</td><td>以文案为准，按录音逐字对时间</td><td class="ok">✓</td></tr>
             <tr><td class="k">响度</td><td>-16.1 LUFS（平台常用 -16）</td><td class="ok">✓</td></tr>
-            <tr><td class="k">峰值</td><td>-1 dBFS，不爆音</td><td class="ok">✓</td></tr>
-            <tr><td class="k">配乐</td><td>成片重新转写，和文案相似度 0.96，配乐没有盖住人声</td><td class="ok">✓</td></tr>
-            <tr><td class="k">节奏</td><td>平均 3.9 秒换一个画面，最长 6.3 秒</td><td class="ok">✓</td></tr>
-            <tr><td class="k">规格</td><td>2160×3840 竖版 4K</td><td class="ok">✓</td></tr>
+            <tr><td class="k">峰值</td><td>-1.4 dBFS，不爆音</td><td class="ok">✓</td></tr>
+            <tr><td class="k">配乐</td><td>成片重新转写，和文案相似度 0.99，配乐没有盖住人声</td><td class="ok">✓</td></tr>
+            <tr><td class="k">节奏</td><td>14 个镜头，平均 3.8 秒换一个画面，最长 6.4 秒</td><td class="ok">✓</td></tr>
+            <tr><td class="k">规格</td><td>2160×3840 竖版 4K，52.6 秒</td><td class="ok">✓</td></tr>
           </table>
+        </div>
+        <div class="box"><h3>这一条实际用时</h3>
+          <table>
+            <tr><td class="k">出初稿</td><td>1.9 分钟，一条命令：转写、14 镜分镜、配乐、渲染、自检</td></tr>
+            <tr><td class="k">打磨</td><td>约 8 分钟：按重点换镜头和大字、修字幕断句（Windows 被拆成两行）、修一处大字下划线压字，再出一版预览</td></tr>
+            <tr><td class="k">出 4K</td><td>4.7 分钟，这台电脑同时在跑别的活，渲染只开 2 路并发</td></tr>
+          </table>
+          <p class="note" style="margin:10px 0 0">另外：截图和文案准备约 10 分钟；口播是用合成音色逐句生成、语音识别回听挑的，CPU 上约 17 分钟。面谈时甲方直接给录音，这两步不用做。</p>
         </div>
       </div>
     </div>
@@ -129,7 +137,7 @@ td.k{color:var(--muted);white-space:nowrap}
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><span class="mail" id="mail">camzhou831@gmail.com</span><button class="btn" type="button" id="copy">复制邮箱</button><a class="btn ghost" href="./#contact">微信和更多联系方式</a></div>
   </div>
 
-  <div class="foot"><span>演示素材、口播、品牌都是虚构的；口播用的是合成音色。</span><a href="./">← 回作品集</a></div>
+  <div class="foot"><span>演示一的产品、界面和 GitHub 页面是真的，界面里的演示课程是 MIT OpenCourseWare 公开课；两段演示的口播都是合成音色。</span><a href="./">← 回作品集</a></div>
 </div>
 <script>
 document.getElementById('copy').onclick=async function(){try{await navigator.clipboard.writeText('camzhou831@gmail.com');this.textContent='已复制'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);this.textContent='已选中，按 Ctrl+C'}};
