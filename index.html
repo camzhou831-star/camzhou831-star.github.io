@@ -367,6 +367,25 @@ html[lang="en"] .case h3{font-size:clamp(26px,2.6vw,36px)}
 .pc .shot{background:linear-gradient(180deg,#ffffff08,transparent)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pc{background:#0a110e}}
 @media (max-width:600px){.pc{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}}
+/* 1201 磨砂玻璃案例卡片 */
+.case{position:relative;isolation:isolate;border-top:0;padding-block:28px}
+.case::before{content:"";position:absolute;z-index:-1;inset:0 -2%;pointer-events:none;filter:blur(50px);
+  background:radial-gradient(32% 40% at 20% 35%,#3ddc972b,transparent 70%),radial-gradient(30% 40% at 82% 60%,#2bb5a826,transparent 70%)}
+.case.flip::before{background:radial-gradient(32% 40% at 80% 35%,#3ddc972b,transparent 70%),radial-gradient(30% 40% at 18% 65%,#2bb5a826,transparent 70%)}
+.case:not(.wide) .grid,.case.wide .txt{position:relative;padding:56px 60px;border-radius:28px;
+  background:linear-gradient(155deg,#ffffff10 0%,#ffffff04 40%,#3ddc9709 100%),#0b1511a8;
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:inset 0 1px 0 #ffffff24,0 40px 80px -40px #000d}
+.case:not(.wide) .grid::after,.case.wide .txt::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(150deg,#ffffff3d,#ffffff0d 35%,#3ddc9712 65%,#3ddc9747);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.case.wide .orbit{margin-top:8px}
+@media (min-width:901px){.case:not(.wide) .grid{align-items:center}}
+.sec#cases+.wrap{padding-bottom:40px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.case:not(.wide) .grid,.case.wide .txt{background:#0a110e}}
+@media (max-width:900px){.case:not(.wide) .grid,.case.wide .txt{padding:40px 32px}}
+@media (max-width:600px){.case{padding-block:14px}
+  .case:not(.wide) .grid,.case.wide .txt{padding:30px 20px;border-radius:22px;-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}}
 </style>
 <nav class="top"><div class="wrap bar">
   <a class="brand" href="#top">Cam Zhou</a>
