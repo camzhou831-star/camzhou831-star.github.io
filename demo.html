@@ -35,6 +35,9 @@ section{margin-top:56px}
 .case{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
 @media (max-width:760px){.case{grid-template-columns:1fr}}
 video{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border-radius:16px;background:#000;border:1px solid var(--line)}
+.case.wide{grid-template-columns:1fr}
+.case.wide video{max-width:none;aspect-ratio:16/9}
+.case.wide .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .box{background:var(--solid);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
 .box h3{font-size:14px;color:var(--muted);font-weight:500;margin:0 0 10px;letter-spacing:.04em}
 .inputs{display:grid;gap:12px}
@@ -80,32 +83,33 @@ td.k{color:var(--muted);white-space:nowrap}
 
   <section>
     <h2>演示一：给一个真实产品做介绍片</h2>
-    <p class="sub">产品是我自己的开源工具<a href="https://github.com/camzhou831-star/lecture-summary-toolkit">「课程总结工作台」</a>。按甲方给素材的流程走一遍：一段口播、一份文案、几张真实界面截图，做一条 50 秒左右的竖版产品介绍。</p>
-    <div class="case">
-      <video src="img/demo-client-v2.mp4" poster="img/demo-client-v2.jpg" controls playsinline preload="metadata"></video>
+    <p class="sub">产品是我自己的开源工具<a href="https://github.com/camzhou831-star/lecture-summary-toolkit">「课程总结工作台」</a>。这一条按我做号的完整流程做：先拆同类片子，再把工具真跑一遍、录下真实操作，每一镜都是真界面。横版 4K，54 秒。</p>
+    <div class="case wide">
+      <video src="img/demo-client-v3.mp4" poster="img/demo-client-v3.jpg" controls playsinline preload="metadata"></video>
       <div class="cols">
-        <div class="box inputs"><h3>甲方给的</h3>
-          <dl class="kv"><dt>口播</dt><dd>49.6 秒，合成音色</dd><dt>文案</dt><dd>9 句，和口播一致</dd><dt>品牌色</dt><dd>工作台界面的绿色</dd><dt>要强调的词</dt><dd>贴一个链接、时间戳、跳回、逐条核对、API Key、安装包、GitHub</dd><dt>素材</dt><dd>7 张真实截图：工作台界面和 GitHub 页面</dd></dl>
-          <img src="img/demo-inputs-v2.jpg" alt="甲方给的截图：工作台首页、带时间戳的总结、章节跳转、核对步骤、AI 接入检查、GitHub 下载页" loading="lazy">
+        <div class="box inputs"><h3>用到的素材</h3>
+          <dl class="kv"><dt>真实操作</dt><dd>在电脑上把工具真跑一遍：贴一节 45 分 38 秒的公开课链接，约 5 分钟出笔记，点时间戳跳回原片，全程录屏</dd><dt>口播</dt><dd>9 句，合成音色</dd><dt>品牌色</dt><dd>工作台界面的绿色</dd><dt>参考片</dt><dd>3 条同类的开源工具介绍片，逐句、逐镜拆过</dd></dl>
+          <img src="img/demo-inputs-v3.jpg" alt="真实操作录屏：贴链接、六步进度、写完的笔记和右上播放器、审核报告、章节时间线、GitHub 下载页" loading="lazy">
           <p class="quote">「给学生看，45 到 60 秒。说人话，不吹，只说它真有的功能。」</p>
         </div>
-        <div class="box"><h3>交付前自动检查</h3>
+        <div class="box"><h3>交付前检查</h3>
           <table>
-            <tr><td class="k">字幕</td><td>以文案为准，按录音逐字对时间</td><td class="ok">✓</td></tr>
-            <tr><td class="k">响度</td><td>-16.1 LUFS（平台常用 -16）</td><td class="ok">✓</td></tr>
-            <tr><td class="k">峰值</td><td>-1.4 dBFS，不爆音</td><td class="ok">✓</td></tr>
-            <tr><td class="k">配乐</td><td>成片重新转写，和文案相似度 0.99，配乐没有盖住人声</td><td class="ok">✓</td></tr>
-            <tr><td class="k">节奏</td><td>14 个镜头，平均 3.8 秒换一个画面，最长 6.4 秒</td><td class="ok">✓</td></tr>
-            <tr><td class="k">规格</td><td>2160×3840 竖版 4K，52.6 秒</td><td class="ok">✓</td></tr>
+            <tr><td class="k">事实</td><td>片中的 45:38、5 分钟、审核 2 轮、3 处待核实，都和真跑一致</td><td class="ok">✓</td></tr>
+            <tr><td class="k">响度</td><td>-16.0 LUFS（平台常用 -16），真峰值 -1.4 dBTP</td><td class="ok">✓</td></tr>
+            <tr><td class="k">配音</td><td>成片重新转写，和文案相似度 0.98，配乐没有盖住人声</td><td class="ok">✓</td></tr>
+            <tr><td class="k">节奏</td><td>24 个镜头，平均 2.2 秒换一个画面，真实操作约占八成五</td><td class="ok">✓</td></tr>
+            <tr><td class="k">审查</td><td>稿子、分镜、样片、全片各审一道，每道的意见改完再往下</td><td class="ok">✓</td></tr>
+            <tr><td class="k">规格</td><td>3840×2160 横版 4K，53.8 秒，烧录字幕</td><td class="ok">✓</td></tr>
           </table>
         </div>
         <div class="box"><h3>这一条实际用时</h3>
           <table>
-            <tr><td class="k">出初稿</td><td>1.9 分钟，一条命令：转写、14 镜分镜、配乐、渲染、自检</td></tr>
-            <tr><td class="k">打磨</td><td>约 8 分钟：按重点换镜头和大字、修字幕断句（Windows 被拆成两行）、修一处大字下划线压字，再出一版预览</td></tr>
-            <tr><td class="k">出 4K</td><td>4.7 分钟，这台电脑同时在跑别的活，渲染只开 2 路并发</td></tr>
+            <tr><td class="k">拆参考片</td><td>约 10 分钟：3 条同类片，逐句拆稿、逐镜登记画面</td></tr>
+            <tr><td class="k">真跑和录屏</td><td>约 20 分钟：工具跑完一节课约 5 分钟，再录关键操作</td></tr>
+            <tr><td class="k">稿子和配音</td><td>约 25 分钟：写稿、审稿改稿，合成音色逐句生成 3 个候选，用语音识别回听挑</td></tr>
+            <tr><td class="k">画面和审查</td><td>约 1 小时：分镜、新做 8 个镜头组件、三段样片、全片，各审一道</td></tr>
           </table>
-          <p class="note" style="margin:10px 0 0">另外：截图和文案准备约 10 分钟；口播是用合成音色逐句生成、语音识别回听挑的，CPU 上约 17 分钟。面谈时甲方直接给录音，这两步不用做。</p>
+          <p class="note" style="margin:10px 0 0">从开工到 4K 定稿约 2 小时。演示课程是 MIT OpenCourseWare 6.006 公开课（CC BY-NC-SA 4.0）。</p>
         </div>
       </div>
     </div>
@@ -113,7 +117,7 @@ td.k{color:var(--muted);white-space:nowrap}
 
   <section>
     <h2>演示二：我自己做号的标准</h2>
-    <p class="sub">同一套流程走完整版的样子：先写稿、配音，再照参考片的节奏和构图复刻画面，配乐按段落自己合成。上面那条初稿，打磨的目标就是这个水平。</p>
+    <p class="sub">同一套流程走完整版的样子：先写稿、配音，再照参考片的节奏和构图复刻画面，配乐按段落自己合成。</p>
     <div class="case">
       <video src="img/demo-sample.mp4" poster="img/demo-sample.jpg" controls playsinline preload="metadata"></video>
       <div class="cols">
